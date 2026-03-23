@@ -1,0 +1,2743 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Adani Student Hub — Connect · Compete · Grow</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+<style>
+/* =====================================================
+   DESIGN SYSTEM & TOKENS
+   ===================================================== */
+:root {
+  --navy: #002B7F;
+  --blue: #0057B8;
+  --sky: #00A3E0;
+  --gold: #F4A900;
+  --gold-light: #FFF3CD;
+
+  /* Light theme */
+  --bg: #F0F4FB;
+  --surface: #FFFFFF;
+  --surface2: #F8FAFF;
+  --text: #0D1A3A;
+  --text2: #4A5568;
+  --muted: #8896A8;
+  --border: #E2EAF4;
+  --shadow: 0 2px 16px rgba(0,43,127,.09);
+  --shadow-lg: 0 8px 32px rgba(0,43,127,.15);
+
+  --radius: 16px;
+  --radius-sm: 10px;
+  --sidebar: 250px;
+  --topbar: 60px;
+  --transition: .2s cubic-bezier(.4,0,.2,1);
+}
+[data-theme="dark"] {
+  --bg: #0A0F1E;
+  --surface: #111827;
+  --surface2: #1A2235;
+  --text: #F0F4FF;
+  --text2: #A0AEC0;
+  --muted: #5A6A7E;
+  --border: #1E2D45;
+  --shadow: 0 2px 16px rgba(0,0,0,.35);
+  --shadow-lg: 0 8px 32px rgba(0,0,0,.5);
+}
+
+/* =====================================================
+   RESET & BASE
+   ===================================================== */
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  overflow-x: hidden;
+  transition: background var(--transition), color var(--transition);
+}
+a { text-decoration: none; color: inherit; }
+button { cursor: pointer; border: none; outline: none; font-family: inherit; }
+input, select, textarea { font-family: inherit; outline: none; border: none; background: none; }
+img { max-width: 100%; }
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 10px; }
+::-webkit-scrollbar-thumb:hover { background: var(--sky); }
+
+/* =====================================================
+   PAGE SYSTEM
+   ===================================================== */
+.page { display: none; }
+.page.active { display: block; }
+#pg-dash { display: none; }
+#pg-dash.active { display: flex; flex-direction: column; min-height: 100vh; }
+
+/* =====================================================
+   LANDING PAGE
+   ===================================================== */
+#pg-land {
+  background: var(--navy);
+  min-height: 100vh;
+  position: relative;
+  overflow: hidden;
+}
+/* Geometric background */
+#pg-land::before {
+  content: '';
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse 80% 60% at 70% 20%, rgba(0,163,224,.18) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 40% at 20% 80%, rgba(0,87,184,.2) 0%, transparent 60%);
+  pointer-events: none;
+}
+.land-dots {
+  position: absolute; inset: 0; pointer-events: none; overflow: hidden;
+}
+.land-dots::before {
+  content: '';
+  position: absolute; top: -50px; right: -50px;
+  width: 400px; height: 400px;
+  border-radius: 50%;
+  border: 1px solid rgba(255,255,255,.06);
+}
+.land-dots::after {
+  content: '';
+  position: absolute; top: 50px; right: 50px;
+  width: 300px; height: 300px;
+  border-radius: 50%;
+  border: 1px solid rgba(244,169,0,.1);
+}
+
+/* NAV */
+.land-nav {
+  position: sticky; top: 0; z-index: 100;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 clamp(16px, 5vw, 60px);
+  height: 68px;
+  background: rgba(0,43,127,.6);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(255,255,255,.07);
+}
+.nav-brand { display: flex; align-items: center; gap: 10px; }
+.nav-brand-logo {
+  width: 38px; height: 38px; border-radius: 9px;
+  background: linear-gradient(135deg, #fff 0%, #e8f0ff 100%);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px; font-weight: 900; color: var(--navy);
+  font-family: 'Syne', sans-serif; letter-spacing: -1px;
+  flex-shrink: 0;
+}
+.nav-brand-name {
+  font-family: 'Syne', sans-serif;
+  font-size: 17px; font-weight: 800; color: #fff;
+  letter-spacing: -.3px;
+}
+.nav-brand-name em { color: var(--gold); font-style: normal; }
+.nav-actions { display: flex; gap: 10px; align-items: center; }
+.nav-link { color: rgba(255,255,255,.75); font-size: 14px; font-weight: 600; padding: 6px 14px; border-radius: 8px; transition: var(--transition); }
+.nav-link:hover { color: #fff; background: rgba(255,255,255,.1); }
+.btn-cta {
+  background: var(--gold); color: var(--navy);
+  padding: 9px 20px; border-radius: 10px;
+  font-size: 14px; font-weight: 700;
+  transition: var(--transition);
+  box-shadow: 0 4px 14px rgba(244,169,0,.35);
+}
+.btn-cta:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(244,169,0,.45); }
+
+/* HERO */
+.hero {
+  padding: clamp(60px, 10vh, 120px) clamp(16px, 5vw, 60px) clamp(40px, 6vh, 80px);
+  max-width: 1200px; margin: 0 auto;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center;
+  position: relative; z-index: 1;
+}
+@media (max-width: 900px) { .hero { grid-template-columns: 1fr; gap: 40px; text-align: center; } .hero-visual { display: none; } }
+.hero-chip {
+  display: inline-flex; align-items: center; gap: 7px;
+  background: rgba(244,169,0,.15); border: 1px solid rgba(244,169,0,.3);
+  color: var(--gold); padding: 6px 14px; border-radius: 20px;
+  font-size: 12px; font-weight: 700; letter-spacing: .3px;
+  margin-bottom: 22px;
+}
+.hero-chip-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--gold); animation: pulse 2s ease-in-out infinite; }
+@keyframes pulse { 0%,100% { opacity: 1; transform: scale(1); } 50% { opacity: .5; transform: scale(1.3); } }
+.hero h1 {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(34px, 5vw, 60px); font-weight: 800;
+  color: #fff; line-height: 1.1; margin-bottom: 20px;
+  letter-spacing: -1px;
+}
+.hero h1 .accent { color: var(--gold); }
+.hero h1 .line2 { color: rgba(255,255,255,.55); font-size: .85em; }
+.hero-desc { color: rgba(255,255,255,.65); font-size: 16px; line-height: 1.7; margin-bottom: 36px; max-width: 480px; }
+@media (max-width: 900px) { .hero-desc { margin: 0 auto 36px; } }
+.hero-btns { display: flex; gap: 12px; flex-wrap: wrap; }
+@media (max-width: 900px) { .hero-btns { justify-content: center; } }
+.btn-hero-primary {
+  background: var(--gold); color: var(--navy);
+  padding: 14px 28px; border-radius: 12px; font-size: 15px; font-weight: 700;
+  display: inline-flex; align-items: center; gap: 8px;
+  transition: var(--transition);
+  box-shadow: 0 6px 24px rgba(244,169,0,.4);
+}
+.btn-hero-primary:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(244,169,0,.5); }
+.btn-hero-secondary {
+  background: rgba(255,255,255,.08); color: rgba(255,255,255,.85);
+  padding: 14px 24px; border-radius: 12px; font-size: 15px; font-weight: 600;
+  border: 1px solid rgba(255,255,255,.15); transition: var(--transition);
+}
+.btn-hero-secondary:hover { background: rgba(255,255,255,.14); border-color: rgba(255,255,255,.3); }
+
+/* STATS */
+.hero-stats { display: flex; gap: 28px; margin-top: 36px; flex-wrap: wrap; }
+@media (max-width: 900px) { .hero-stats { justify-content: center; } }
+.hero-stat-item { text-align: left; }
+.hero-stat-num { font-family: 'Syne', sans-serif; font-size: 26px; font-weight: 800; color: var(--gold); }
+.hero-stat-lbl { font-size: 11px; color: rgba(255,255,255,.5); margin-top: 1px; text-transform: uppercase; letter-spacing: .5px; }
+
+/* HERO VISUAL — 3D CARD STACK */
+.hero-visual { perspective: 1000px; position: relative; height: 380px; }
+.hv-card {
+  position: absolute; border-radius: 18px; padding: 22px;
+  backdrop-filter: blur(12px);
+  transition: transform .4s ease;
+}
+.hv-card-1 {
+  width: 260px; background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.15);
+  top: 20px; right: 20px;
+  transform: rotateY(-8deg) rotateX(5deg);
+  box-shadow: 20px 20px 60px rgba(0,0,0,.3);
+}
+.hv-card-2 {
+  width: 220px; background: rgba(0,163,224,.15); border: 1px solid rgba(0,163,224,.25);
+  top: 160px; right: 120px;
+  transform: rotateY(4deg) rotateX(-3deg);
+  box-shadow: 12px 12px 40px rgba(0,0,0,.25);
+}
+.hv-card-3 {
+  width: 180px; background: rgba(244,169,0,.15); border: 1px solid rgba(244,169,0,.25);
+  top: 80px; right: 200px;
+  transform: rotateY(10deg) rotateX(8deg);
+  box-shadow: 8px 8px 30px rgba(0,0,0,.2);
+}
+.hv-label { font-size: 11px; color: rgba(255,255,255,.5); text-transform: uppercase; letter-spacing: .5px; margin-bottom: 8px; }
+.hv-title { font-family: 'Syne', sans-serif; font-size: 16px; font-weight: 700; color: #fff; margin-bottom: 6px; }
+.hv-sub { font-size: 12px; color: rgba(255,255,255,.6); }
+.hv-prize { font-family: 'Syne', sans-serif; font-size: 22px; font-weight: 800; color: var(--gold); margin-top: 8px; }
+.hv-members { display: flex; gap: -4px; margin-top: 10px; }
+.hv-av { width: 26px; height: 26px; border-radius: 50%; border: 2px solid rgba(255,255,255,.3); display: flex; align-items: center; justify-content: center; font-size: 9px; font-weight: 700; color: #fff; margin-right: -6px; }
+
+/* 3D CUBE */
+.hero-cube {
+  position: absolute; top: 240px; right: 40px;
+  width: 60px; height: 60px;
+  perspective: 300px;
+}
+.cube { width: 60px; height: 60px; position: relative; transform-style: preserve-3d; animation: cube-spin 10s linear infinite; }
+.cube-face { position: absolute; width: 60px; height: 60px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 20px; opacity: .85; }
+.cf-f { background: rgba(0,163,224,.7); transform: translateZ(30px); }
+.cf-b { background: rgba(0,87,184,.7); transform: rotateY(180deg) translateZ(30px); }
+.cf-l { background: rgba(0,43,127,.7); transform: rotateY(-90deg) translateZ(30px); }
+.cf-r { background: rgba(244,169,0,.8); transform: rotateY(90deg) translateZ(30px); }
+.cf-t { background: rgba(0,163,224,.6); transform: rotateX(90deg) translateZ(30px); }
+.cf-b2 { background: rgba(0,87,184,.6); transform: rotateX(-90deg) translateZ(30px); }
+@keyframes cube-spin { from { transform: rotateX(-20deg) rotateY(0); } to { transform: rotateX(-20deg) rotateY(360deg); } }
+
+/* LAND SECTIONS */
+.land-section {
+  background: var(--surface);
+  padding: clamp(50px, 8vh, 90px) clamp(16px, 5vw, 60px);
+}
+.land-section.alt { background: var(--bg); }
+.section-head { text-align: center; margin-bottom: 48px; }
+.section-tag {
+  display: inline-block; background: linear-gradient(135deg, #dbeafe, #e0f7ff);
+  color: var(--blue); padding: 5px 14px; border-radius: 20px;
+  font-size: 12px; font-weight: 700; margin-bottom: 12px;
+  letter-spacing: .3px;
+}
+[data-theme="dark"] .section-tag { background: rgba(0,87,184,.2); }
+.section-head h2 {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(24px, 4vw, 36px); font-weight: 800;
+  color: var(--text); margin-bottom: 10px;
+}
+.section-head p { color: var(--text2); font-size: 15px; max-width: 520px; margin: 0 auto; }
+
+/* MARQUEE */
+.marquee-wrap {
+  background: linear-gradient(135deg, var(--navy), var(--blue));
+  overflow: hidden; padding: 16px 0;
+}
+.marquee-track {
+  display: flex; gap: 48px; width: max-content;
+  animation: marquee 25s linear infinite;
+}
+.marquee-item {
+  display: flex; align-items: center; gap: 10px;
+  color: rgba(255,255,255,.8); font-size: 13px; font-weight: 600;
+  white-space: nowrap;
+}
+.marquee-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--gold); }
+@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+/* FEATURES GRID */
+.feats-wrap { max-width: 1100px; margin: 0 auto; }
+.feats-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 20px; }
+.feat-card {
+  background: var(--surface2); border: 1.5px solid var(--border);
+  border-radius: var(--radius); padding: 26px;
+  transition: var(--transition); cursor: default;
+}
+.feat-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); border-color: rgba(0,163,224,.3); }
+.feat-icon {
+  width: 48px; height: 48px; border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 24px; margin-bottom: 16px;
+}
+.feat-card h3 { font-size: 15px; font-weight: 700; color: var(--text); margin-bottom: 7px; }
+.feat-card p { font-size: 13px; color: var(--text2); line-height: 1.6; }
+
+/* ACTIVITIES PREVIEW */
+.acts-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px; max-width: 1100px; margin: 0 auto; }
+.act-card {
+  background: var(--surface); border: 1.5px solid var(--border);
+  border-radius: var(--radius); overflow: hidden;
+  box-shadow: var(--shadow); transition: var(--transition);
+}
+.act-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
+.act-card-top {
+  height: 7px;
+  background: linear-gradient(90deg, var(--blue), var(--sky));
+}
+.act-card-top.gold { background: linear-gradient(90deg, var(--gold), #ffcc44); }
+.act-card-top.green { background: linear-gradient(90deg, #10b981, #34d399); }
+.act-card-top.purple { background: linear-gradient(90deg, #7c3aed, #a78bfa); }
+.act-card-body { padding: 20px; }
+.act-badge {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 4px 10px; border-radius: 20px; font-size: 11px; font-weight: 700;
+  margin-bottom: 12px;
+}
+.act-card-body h3 { font-size: 16px; font-weight: 700; color: var(--text); margin-bottom: 7px; }
+.act-card-body p { font-size: 13px; color: var(--text2); line-height: 1.6; margin-bottom: 14px; }
+.act-meta { display: flex; justify-content: space-between; align-items: center; }
+.act-date { font-size: 11px; color: var(--muted); display: flex; align-items: center; gap: 4px; }
+.act-prize { font-family: 'Syne', sans-serif; font-size: 15px; font-weight: 700; color: var(--gold); }
+.act-see-more {
+  width: 100%; padding: 11px;
+  background: var(--surface2); border-top: 1px solid var(--border);
+  font-size: 13px; font-weight: 700; color: var(--blue);
+  transition: var(--transition); display: flex; align-items: center; justify-content: center; gap: 6px;
+}
+.act-see-more:hover { background: var(--blue); color: #fff; }
+
+/* HOW IT WORKS */
+.steps-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 24px; max-width: 1000px; margin: 0 auto; }
+.step-card {
+  background: var(--surface); border-radius: var(--radius);
+  padding: 28px 22px; border: 1.5px solid var(--border);
+  text-align: center; position: relative;
+}
+.step-num {
+  width: 46px; height: 46px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--navy), var(--blue));
+  color: #fff; font-family: 'Syne', sans-serif; font-size: 20px; font-weight: 800;
+  display: flex; align-items: center; justify-content: center;
+  margin: 0 auto 16px; box-shadow: 0 4px 16px rgba(0,43,127,.3);
+}
+.step-card h3 { font-size: 15px; font-weight: 700; color: var(--text); margin-bottom: 7px; }
+.step-card p { font-size: 13px; color: var(--text2); line-height: 1.6; }
+
+/* FOOTER */
+.land-footer {
+  background: var(--navy);
+  color: rgba(255,255,255,.65); text-align: center;
+  padding: 30px 20px; font-size: 13px;
+}
+.land-footer strong { color: #fff; }
+.land-footer-top { max-width: 600px; margin: 0 auto 16px; }
+
+/* =====================================================
+   MODAL (REGISTRATION / LOGIN)
+   ===================================================== */
+.modal-overlay {
+  display: none; position: fixed; inset: 0;
+  background: rgba(0,10,40,.65);
+  backdrop-filter: blur(6px);
+  z-index: 1000; align-items: center; justify-content: center; padding: 16px;
+}
+.modal-overlay.open { display: flex; }
+.modal {
+  background: var(--surface);
+  border-radius: 22px; width: 100%; max-width: 480px;
+  max-height: 93vh; overflow-y: auto;
+  box-shadow: 0 30px 80px rgba(0,0,0,.35);
+  animation: modal-in .25s cubic-bezier(.34,1.56,.64,1);
+}
+@keyframes modal-in { from { opacity:0; transform: scale(.94) translateY(20px); } to { opacity:1; transform: none; } }
+.modal-header {
+  background: linear-gradient(135deg, var(--navy) 0%, var(--blue) 100%);
+  padding: 28px 28px 24px; border-radius: 22px 22px 0 0;
+  text-align: center;
+}
+.modal-logo { display: flex; align-items: center; justify-content: center; gap: 10px; margin-bottom: 14px; }
+.modal-logo-box {
+  width: 36px; height: 36px; border-radius: 8px;
+  background: rgba(255,255,255,.2); border: 1px solid rgba(255,255,255,.25);
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Syne', sans-serif; font-size: 16px; font-weight: 800; color: #fff;
+}
+.modal-logo-name { font-family: 'Syne', sans-serif; font-size: 16px; font-weight: 800; color: #fff; }
+.modal-logo-name em { color: var(--gold); font-style: normal; }
+.modal-header h2 { font-family: 'Syne', sans-serif; font-size: 20px; font-weight: 800; color: #fff; margin-bottom: 4px; }
+.modal-header p { font-size: 13px; color: rgba(255,255,255,.65); }
+.modal-tabs { display: flex; margin: 0; border-bottom: 1px solid var(--border); }
+.modal-tab {
+  flex: 1; padding: 14px; font-size: 14px; font-weight: 700;
+  color: var(--muted); border-bottom: 2px solid transparent;
+  transition: var(--transition); background: none;
+}
+.modal-tab.active { color: var(--blue); border-bottom-color: var(--blue); }
+.modal-body { padding: 26px; }
+
+/* STEPS */
+.reg-step { display: none; }
+.reg-step.active { display: block; }
+.step-indicator {
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  margin-bottom: 22px;
+}
+.si-dot {
+  width: 30px; height: 5px; border-radius: 5px;
+  background: var(--border); transition: var(--transition);
+}
+.si-dot.active { background: var(--blue); }
+.si-dot.done { background: #10b981; }
+.step-title { font-size: 15px; font-weight: 700; color: var(--text); margin-bottom: 4px; }
+.step-sub { font-size: 12px; color: var(--muted); margin-bottom: 20px; }
+
+/* FORM FIELDS */
+.field { margin-bottom: 16px; }
+.field label { display: block; font-size: 12px; font-weight: 700; color: var(--text); margin-bottom: 6px; letter-spacing: .3px; }
+.field-input {
+  width: 100%; padding: 11px 14px;
+  background: var(--surface2); border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm); font-size: 14px; color: var(--text);
+  transition: var(--transition);
+}
+.field-input:focus { border-color: var(--sky); background: var(--surface); box-shadow: 0 0 0 3px rgba(0,163,224,.12); }
+.field-input::placeholder { color: var(--muted); }
+.field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+@media (max-width: 400px) { .field-row { grid-template-columns: 1fr; } }
+.phone-input-wrap { display: flex; gap: 8px; }
+.phone-prefix {
+  background: var(--surface2); border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm); padding: 11px 12px;
+  font-size: 13px; font-weight: 700; color: var(--text);
+  white-space: nowrap; display: flex; align-items: center; gap: 5px;
+}
+.pass-wrap { position: relative; }
+.pass-toggle {
+  position: absolute; right: 12px; top: 50%; transform: translateY(-50%);
+  background: none; font-size: 16px; color: var(--muted); cursor: pointer;
+}
+
+/* LANG CHIPS */
+.lang-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+.lang-chip {
+  padding: 7px 14px; border-radius: 20px;
+  border: 1.5px solid var(--border); background: var(--surface2);
+  font-size: 12px; font-weight: 600; cursor: pointer;
+  color: var(--text2); transition: var(--transition);
+}
+.lang-chip.selected { background: var(--navy); color: #fff; border-color: var(--navy); }
+[data-theme="dark"] .lang-chip.selected { background: var(--blue); border-color: var(--blue); }
+
+/* ERROR */
+.field-error { font-size: 11px; color: #ef4444; margin-top: 4px; display: none; }
+.field-error.show { display: block; }
+
+/* MODAL FOOTER */
+.modal-footer {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 16px 26px 24px;
+}
+.btn-back {
+  background: var(--surface2); color: var(--text);
+  padding: 10px 18px; border-radius: var(--radius-sm); font-size: 13px; font-weight: 600;
+  visibility: hidden;
+}
+.btn-next {
+  background: var(--navy); color: #fff;
+  padding: 10px 22px; border-radius: var(--radius-sm); font-size: 13px; font-weight: 700;
+  transition: var(--transition); display: flex; align-items: center; gap: 7px;
+}
+.btn-next:hover { background: var(--blue); }
+.step-of { font-size: 12px; color: var(--muted); }
+.success-panel { text-align: center; padding: 32px 20px 10px; }
+.success-icon { font-size: 60px; margin-bottom: 14px; animation: bounce-in .5s cubic-bezier(.34,1.56,.64,1); }
+@keyframes bounce-in { from { transform: scale(0); } to { transform: scale(1); } }
+.success-panel h2 { font-family: 'Syne', sans-serif; font-size: 22px; font-weight: 800; color: var(--text); margin-bottom: 8px; }
+.success-panel p { font-size: 14px; color: var(--text2); margin-bottom: 24px; }
+.btn-enter-dash {
+  background: var(--navy); color: #fff;
+  padding: 13px 28px; border-radius: 12px; font-size: 15px; font-weight: 700;
+  display: inline-flex; align-items: center; gap: 8px;
+  transition: var(--transition);
+  box-shadow: 0 6px 20px rgba(0,43,127,.3);
+}
+.btn-enter-dash:hover { background: var(--blue); transform: translateY(-1px); }
+
+/* =====================================================
+   FEATURES / ACTIVITIES DETAIL PAGES
+   ===================================================== */
+.inner-page-header {
+  background: linear-gradient(135deg, var(--navy), var(--blue));
+  padding: 50px clamp(16px,5vw,60px) 40px;
+}
+.back-link {
+  display: inline-flex; align-items: center; gap: 7px;
+  color: rgba(255,255,255,.7); font-size: 13px; font-weight: 600;
+  margin-bottom: 18px; cursor: pointer; transition: var(--transition);
+}
+.back-link:hover { color: #fff; }
+.inner-page-header h1 {
+  font-family: 'Syne', sans-serif; font-size: clamp(24px,4vw,38px);
+  font-weight: 800; color: #fff; margin-bottom: 8px;
+}
+.inner-page-header p { color: rgba(255,255,255,.65); font-size: 14px; }
+.inner-content { padding: clamp(24px, 4vw, 50px) clamp(16px, 5vw, 60px); max-width: 1200px; margin: 0 auto; }
+
+/* FILTER BAR */
+.filter-bar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 24px; }
+.filter-btn {
+  padding: 7px 16px; border-radius: 20px;
+  border: 1.5px solid var(--border); background: var(--surface);
+  font-size: 12px; font-weight: 700; color: var(--text2);
+  cursor: pointer; transition: var(--transition);
+}
+.filter-btn.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+.filter-btn:hover:not(.active) { border-color: var(--sky); color: var(--sky); }
+
+/* =====================================================
+   DASHBOARD
+   ===================================================== */
+.dash-topbar {
+  height: var(--topbar); background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 16px; position: sticky; top: 0; z-index: 300;
+  box-shadow: var(--shadow);
+}
+.tb-left { display: flex; align-items: center; gap: 10px; }
+.hamburger { background: none; padding: 7px; font-size: 20px; color: var(--text); border-radius: 8px; transition: var(--transition); }
+.hamburger:hover { background: var(--surface2); }
+.tb-brand { display: flex; align-items: center; gap: 8px; }
+.tb-brand-box { width: 32px; height: 32px; border-radius: 8px; background: var(--navy); display: flex; align-items: center; justify-content: center; font-family: 'Syne', sans-serif; font-size: 13px; font-weight: 800; color: #fff; }
+.tb-brand-name { font-family: 'Syne', sans-serif; font-size: 15px; font-weight: 800; color: var(--text); }
+.tb-brand-name em { color: var(--gold); font-style: normal; }
+.tb-right { display: flex; align-items: center; gap: 8px; }
+.tb-icon-btn {
+  width: 36px; height: 36px; border-radius: 10px;
+  background: var(--surface2); color: var(--text);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 17px; position: relative; transition: var(--transition);
+  cursor: pointer;
+}
+.tb-icon-btn:hover { background: var(--border); }
+.notif-badge {
+  position: absolute; top: 6px; right: 6px;
+  width: 8px; height: 8px; border-radius: 50%;
+  background: #ef4444; border: 2px solid var(--surface);
+}
+.tb-avatar {
+  width: 36px; height: 36px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--navy), var(--blue));
+  color: #fff; display: flex; align-items: center; justify-content: center;
+  font-size: 13px; font-weight: 700; cursor: pointer;
+  border: 2px solid var(--gold); transition: var(--transition);
+}
+.tb-avatar:hover { transform: scale(1.05); }
+
+/* DASH LAYOUT */
+.dash-body { display: flex; flex: 1; overflow: hidden; height: calc(100vh - var(--topbar)); }
+.dash-sidebar {
+  width: var(--sidebar); background: var(--surface);
+  border-right: 1px solid var(--border);
+  display: flex; flex-direction: column;
+  transition: width var(--transition), transform var(--transition);
+  overflow: hidden; flex-shrink: 0;
+}
+.dash-sidebar.collapsed { width: 0; }
+@media (max-width: 768px) {
+  .dash-sidebar { position: fixed; top: var(--topbar); left: 0; height: calc(100vh - var(--topbar)); z-index: 200; transform: translateX(0); width: var(--sidebar); }
+  .dash-sidebar.collapsed { transform: translateX(-100%); width: var(--sidebar); }
+}
+.sidebar-inner { padding: 10px 0; flex: 1; overflow-y: auto; }
+.sidebar-section { padding: 12px 14px 4px; font-size: 10px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .7px; }
+.nav-item {
+  display: flex; align-items: center; gap: 12px;
+  padding: 10px 16px; margin: 2px 8px;
+  border-radius: var(--radius-sm); cursor: pointer;
+  font-size: 14px; font-weight: 600; color: var(--text2);
+  transition: var(--transition); white-space: nowrap;
+}
+.nav-item:hover { background: var(--surface2); color: var(--text); }
+.nav-item.active { background: linear-gradient(135deg, rgba(0,43,127,.1), rgba(0,87,184,.06)); color: var(--navy); }
+[data-theme="dark"] .nav-item.active { background: rgba(0,87,184,.15); color: var(--sky); }
+.nav-item .ni { font-size: 18px; min-width: 20px; text-align: center; }
+.nav-item .n-badge { margin-left: auto; background: var(--blue); color: #fff; font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 10px; }
+.sidebar-profile {
+  padding: 14px 16px; border-top: 1px solid var(--border);
+  display: flex; align-items: center; gap: 10px;
+  cursor: pointer; transition: var(--transition);
+}
+.sidebar-profile:hover { background: var(--surface2); }
+.sp-av { width: 36px; height: 36px; border-radius: 50%; background: linear-gradient(135deg, var(--navy), var(--blue)); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; flex-shrink: 0; border: 2px solid var(--gold); }
+.sp-name { font-size: 13px; font-weight: 700; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 140px; }
+.sp-role { font-size: 11px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 140px; }
+
+/* MAIN AREA */
+.dash-main { flex: 1; overflow-y: auto; }
+.view { display: none; }
+.view.active { display: block; }
+
+/* VIEW HEADER */
+.view-top {
+  padding: 22px 24px 16px;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+  display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+}
+.view-top h1 { font-family: 'Syne', sans-serif; font-size: 22px; font-weight: 800; color: var(--text); }
+.view-top p { font-size: 13px; color: var(--muted); margin-top: 2px; }
+.view-body { padding: 22px 24px; }
+@media (max-width: 480px) { .view-body { padding: 16px; } .view-top { padding: 16px; } }
+
+/* METRIC CARDS */
+.metrics { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 14px; margin-bottom: 22px; }
+.metric {
+  background: var(--surface); border: 1.5px solid var(--border);
+  border-radius: var(--radius); padding: 18px;
+  box-shadow: var(--shadow);
+}
+.metric-icon { font-size: 22px; margin-bottom: 8px; }
+.metric-num { font-family: 'Syne', sans-serif; font-size: 28px; font-weight: 800; color: var(--text); }
+.metric-lbl { font-size: 11px; color: var(--muted); margin-top: 2px; text-transform: uppercase; letter-spacing: .5px; }
+.metric-trend { font-size: 11px; font-weight: 700; margin-top: 4px; }
+.trend-up { color: #10b981; }
+.trend-same { color: var(--gold); }
+
+/* TWO-COL */
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+@media (max-width: 720px) { .two-col { grid-template-columns: 1fr; } }
+
+/* CARD */
+.card {
+  background: var(--surface); border: 1.5px solid var(--border);
+  border-radius: var(--radius); padding: 18px; box-shadow: var(--shadow);
+}
+.card-title {
+  font-size: 14px; font-weight: 700; color: var(--text);
+  margin-bottom: 14px; display: flex; align-items: center; gap: 7px;
+}
+.card-action { margin-left: auto; font-size: 12px; font-weight: 700; color: var(--blue); cursor: pointer; }
+.card-action:hover { text-decoration: underline; }
+
+/* FEED ITEMS */
+.feed-item {
+  display: flex; align-items: center; gap: 12px;
+  padding: 10px 0; border-bottom: 1px solid var(--border);
+}
+.feed-item:last-child { border-bottom: none; padding-bottom: 0; }
+.feed-av {
+  width: 38px; height: 38px; border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px; flex-shrink: 0;
+}
+.feed-info { flex: 1; min-width: 0; }
+.feed-name { font-size: 13px; font-weight: 700; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.feed-sub { font-size: 11px; color: var(--muted); margin-top: 1px; }
+.tag { padding: 3px 9px; border-radius: 10px; font-size: 10px; font-weight: 700; white-space: nowrap; }
+
+/* GROUPS */
+.group-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 16px; }
+.group-card {
+  background: var(--surface); border: 1.5px solid var(--border);
+  border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow);
+  transition: var(--transition);
+}
+.group-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); }
+.gc-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 14px; }
+.gc-name { font-size: 15px; font-weight: 700; color: var(--text); }
+.gc-act { font-size: 11px; color: var(--muted); margin-top: 2px; }
+.gc-badge { padding: 4px 10px; border-radius: 10px; font-size: 11px; font-weight: 700; }
+.seats-row { display: flex; gap: 7px; align-items: center; margin: 12px 0; }
+.seat {
+  width: 34px; height: 34px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 11px; font-weight: 700; cursor: pointer;
+  transition: var(--transition); border: 2px solid var(--border);
+}
+.seat.filled { background: linear-gradient(135deg, var(--navy), var(--blue)); color: #fff; border-color: var(--navy); }
+.seat.filled:hover { transform: scale(1.12); z-index: 1; }
+.seat.empty { background: var(--surface2); color: var(--muted); border-style: dashed; }
+.gc-footer { display: flex; gap: 8px; margin-top: 12px; }
+.interest-row { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--border); }
+.interest-label { font-size: 11px; color: var(--muted); margin-bottom: 6px; }
+.interest-avs { display: flex; gap: 4px; flex-wrap: wrap; }
+.int-av { width: 26px; height: 26px; border-radius: 50%; border: 2px solid var(--surface); display: flex; align-items: center; justify-content: center; font-size: 9px; font-weight: 700; }
+
+/* CHAT */
+.chat-layout {
+  display: flex; height: calc(100vh - var(--topbar) - 60px);
+  border-radius: var(--radius); overflow: hidden;
+  border: 1.5px solid var(--border); box-shadow: var(--shadow);
+}
+.chat-sidebar {
+  width: 260px; background: var(--surface);
+  border-right: 1px solid var(--border); display: flex; flex-direction: column;
+  flex-shrink: 0;
+}
+@media (max-width: 600px) { .chat-sidebar { width: 68px; } .cl-info { display: none; } }
+.chat-search { padding: 12px; border-bottom: 1px solid var(--border); }
+.chat-search-inp {
+  width: 100%; background: var(--surface2);
+  border: 1.5px solid var(--border); border-radius: 8px;
+  padding: 8px 12px; font-size: 13px; color: var(--text);
+}
+.cl-item {
+  display: flex; align-items: center; gap: 10px;
+  padding: 12px 14px; cursor: pointer; transition: var(--transition);
+  border-bottom: 1px solid var(--border);
+}
+.cl-item:hover { background: var(--surface2); }
+.cl-item.active { background: linear-gradient(135deg, rgba(0,43,127,.07), rgba(0,87,184,.04)); }
+[data-theme="dark"] .cl-item.active { background: rgba(0,87,184,.12); }
+.cl-av {
+  width: 42px; height: 42px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 14px; font-weight: 700; flex-shrink: 0;
+  border: 2px solid var(--border);
+}
+.cl-name { font-size: 13px; font-weight: 700; color: var(--text); }
+.cl-sub { font-size: 11px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 150px; }
+.cl-unread { background: var(--blue); color: #fff; font-size: 9px; font-weight: 700; padding: 2px 6px; border-radius: 10px; flex-shrink: 0; }
+
+/* CHAT MAIN */
+.chat-main { flex: 1; display: flex; flex-direction: column; background: var(--bg); min-width: 0; }
+.chat-header {
+  padding: 12px 16px; background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; gap: 10px;
+}
+.chat-header-av { width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; flex-shrink: 0; border: 2px solid var(--border); }
+.chat-header-name { font-size: 15px; font-weight: 700; color: var(--text); }
+.chat-header-status { font-size: 11px; color: #10b981; }
+.chat-header-actions { margin-left: auto; display: flex; gap: 6px; }
+.chat-msgs { flex: 1; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+.msg { display: flex; flex-direction: column; max-width: 68%; }
+.msg.me { align-self: flex-end; align-items: flex-end; }
+.msg.them { align-self: flex-start; }
+.msg-sender { font-size: 10px; color: var(--muted); padding: 0 4px; margin-bottom: 3px; }
+.msg-bubble {
+  padding: 10px 14px; border-radius: 14px;
+  font-size: 13px; line-height: 1.55;
+}
+.msg.me .msg-bubble { background: var(--navy); color: #fff; border-radius: 14px 14px 3px 14px; }
+.msg.them .msg-bubble { background: var(--surface); color: var(--text); border-radius: 14px 14px 14px 3px; border: 1px solid var(--border); }
+.msg-time { font-size: 10px; color: var(--muted); padding: 0 4px; margin-top: 3px; }
+.msg-read { color: var(--sky); }
+.msg-file-bubble {
+  display: flex; align-items: center; gap: 10px;
+  background: var(--surface); border: 1.5px solid var(--border);
+  border-radius: 12px; padding: 10px 14px; cursor: pointer;
+  transition: var(--transition);
+}
+.msg-file-bubble:hover { border-color: var(--sky); }
+.msg-file-icon { font-size: 24px; }
+.msg-file-name { font-size: 12px; font-weight: 700; color: var(--text); }
+.msg-file-size { font-size: 10px; color: var(--muted); }
+.typing-indicator { display: flex; align-items: center; gap: 4px; padding: 10px 14px; background: var(--surface); border-radius: 14px; width: fit-content; }
+.typing-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--muted); animation: typing-bounce .8s ease-in-out infinite; }
+.typing-dot:nth-child(2) { animation-delay: .15s; }
+.typing-dot:nth-child(3) { animation-delay: .3s; }
+@keyframes typing-bounce { 0%,60%,100% { transform: translateY(0); } 30% { transform: translateY(-8px); } }
+.chat-input-area { padding: 12px; background: var(--surface); border-top: 1px solid var(--border); }
+.attach-preview {
+  display: flex; align-items: center; gap: 8px;
+  background: var(--surface2); border-radius: 8px; padding: 6px 10px;
+  margin-bottom: 8px; font-size: 12px; font-weight: 600; color: var(--text);
+}
+.attach-preview.hidden { display: none; }
+.attach-x { background: none; font-size: 14px; color: #ef4444; margin-left: auto; }
+.chat-input-row { display: flex; gap: 8px; align-items: flex-end; }
+.chat-inp {
+  flex: 1; background: var(--surface2); border: 1.5px solid var(--border);
+  border-radius: 12px; padding: 10px 14px; font-size: 14px; color: var(--text);
+  resize: none; max-height: 100px;
+  transition: var(--transition);
+}
+.chat-inp:focus { border-color: var(--sky); background: var(--surface); box-shadow: 0 0 0 3px rgba(0,163,224,.1); }
+.chat-attach-btn, .chat-send-btn {
+  width: 40px; height: 40px; border-radius: 10px;
+  display: flex; align-items: center; justify-content: center; font-size: 18px;
+  transition: var(--transition); flex-shrink: 0;
+}
+.chat-attach-btn { background: var(--surface2); color: var(--text2); }
+.chat-attach-btn:hover { background: var(--border); }
+.chat-send-btn { background: var(--navy); color: #fff; }
+.chat-send-btn:hover { background: var(--blue); transform: scale(1.05); }
+#file-inp { display: none; }
+
+/* FILES */
+.files-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 14px; }
+.file-card {
+  background: var(--surface); border: 1.5px solid var(--border);
+  border-radius: var(--radius); padding: 18px; text-align: center;
+  cursor: pointer; transition: var(--transition); box-shadow: var(--shadow);
+}
+.file-card:hover { transform: translateY(-3px); border-color: var(--sky); box-shadow: var(--shadow-lg); }
+.file-card-icon { font-size: 36px; margin-bottom: 10px; }
+.file-card-name { font-size: 12px; font-weight: 700; color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.file-card-size { font-size: 10px; color: var(--muted); margin-top: 3px; }
+
+/* LEADERBOARD */
+.lb-wrap { overflow-x: auto; }
+.lb-table { width: 100%; border-collapse: collapse; min-width: 500px; }
+.lb-table th {
+  background: var(--surface2); padding: 11px 14px;
+  text-align: left; font-size: 11px; font-weight: 700;
+  color: var(--muted); text-transform: uppercase; letter-spacing: .5px;
+  border-bottom: 1px solid var(--border);
+}
+.lb-table td { padding: 11px 14px; font-size: 13px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+.lb-table tr:hover td { background: var(--surface2); }
+.lb-table tr.is-me td { background: #fffbeb; }
+[data-theme="dark"] .lb-table tr.is-me td { background: rgba(244,169,0,.08); }
+.lb-av { width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; border: 2px solid var(--border); }
+.medal { font-size: 20px; }
+.pts-badge { background: var(--gold); color: #7a5000; padding: 3px 10px; border-radius: 10px; font-size: 11px; font-weight: 700; }
+
+/* CALENDAR */
+.cal-wrap { display: grid; grid-template-columns: 1fr 300px; gap: 16px; }
+@media (max-width: 720px) { .cal-wrap { grid-template-columns: 1fr; } }
+.cal-grid-card { background: var(--surface); border-radius: var(--radius); border: 1.5px solid var(--border); overflow: hidden; box-shadow: var(--shadow); }
+.cal-month-header { display: flex; justify-content: space-between; align-items: center; padding: 16px 18px; border-bottom: 1px solid var(--border); }
+.cal-month-title { font-family: 'Syne', sans-serif; font-size: 16px; font-weight: 800; color: var(--text); }
+.cal-nav-btn { background: var(--surface2); border: 1px solid var(--border); border-radius: 7px; padding: 5px 10px; font-size: 12px; color: var(--text); cursor: pointer; }
+.cal-day-names { display: grid; grid-template-columns: repeat(7,1fr); border-bottom: 1px solid var(--border); }
+.cal-day-name { text-align: center; font-size: 11px; font-weight: 700; color: var(--muted); padding: 10px 0; }
+.cal-days-grid { display: grid; grid-template-columns: repeat(7,1fr); padding: 8px; gap: 3px; }
+.cal-day {
+  aspect-ratio: 1; display: flex; align-items: center; justify-content: center;
+  font-size: 13px; font-weight: 600; border-radius: 8px; cursor: pointer;
+  transition: var(--transition); color: var(--text);
+}
+.cal-day:hover { background: var(--surface2); }
+.cal-day.other { color: var(--border); cursor: default; }
+.cal-day.other:hover { background: none; }
+.cal-day.today { background: var(--navy); color: #fff; }
+.cal-day.has-event { background: var(--gold-light); color: #7a5000; font-weight: 700; border: 1.5px solid rgba(244,169,0,.4); }
+[data-theme="dark"] .cal-day.has-event { background: rgba(244,169,0,.15); color: var(--gold); }
+.cal-events-card { background: var(--surface); border-radius: var(--radius); border: 1.5px solid var(--border); padding: 18px; box-shadow: var(--shadow); }
+.cal-events-card h3 { font-size: 14px; font-weight: 700; color: var(--text); margin-bottom: 14px; }
+.cal-event-item { padding: 12px 0; border-bottom: 1px solid var(--border); }
+.cal-event-item:last-child { border-bottom: none; padding-bottom: 0; }
+.cal-ev-name { font-size: 13px; font-weight: 700; color: var(--text); }
+.cal-ev-date { font-size: 11px; font-weight: 700; color: var(--blue); margin-top: 3px; }
+.cal-ev-desc { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+/* PROFILE */
+.profile-wrap { max-width: 680px; margin: 0 auto; }
+.profile-card-hero {
+  background: linear-gradient(135deg, var(--navy), var(--blue));
+  border-radius: var(--radius); padding: 28px; color: #fff; text-align: center;
+  margin-bottom: 16px; position: relative; overflow: hidden;
+}
+.profile-card-hero::after { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 80% 0%, rgba(0,163,224,.25), transparent 60%); }
+.profile-av-lg {
+  width: 80px; height: 80px; border-radius: 50%; margin: 0 auto 12px;
+  background: rgba(255,255,255,.15); border: 3px solid rgba(255,255,255,.3);
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Syne', sans-serif; font-size: 28px; font-weight: 800; color: #fff;
+  position: relative; z-index: 1;
+  overflow: hidden; cursor: pointer;
+}
+.profile-av-lg img { width: 100%; height: 100%; object-fit: cover; }
+.av-edit {
+  position: absolute; bottom: 0; left: 0; right: 0;
+  background: rgba(0,0,0,.55); color: #fff;
+  font-size: 10px; font-weight: 700; padding: 4px 0;
+  opacity: 0; transition: var(--transition);
+}
+.profile-av-lg:hover .av-edit { opacity: 1; }
+.pf-online-dot {
+  width: 14px; height: 14px; background: #10b981;
+  border-radius: 50%; border: 2px solid var(--navy);
+  position: absolute; bottom: 6px; right: 0; z-index: 2;
+}
+.pf-name { font-family: 'Syne', sans-serif; font-size: 22px; font-weight: 800; position: relative; z-index: 1; }
+.pf-role { opacity: .75; font-size: 13px; margin-top: 4px; position: relative; z-index: 1; }
+.pf-badges { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-top: 14px; position: relative; z-index: 1; }
+.pf-badge { background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.2); padding: 4px 12px; border-radius: 20px; font-size: 11px; font-weight: 600; }
+.pf-stats { display: flex; margin-top: 18px; border-top: 1px solid rgba(255,255,255,.15); padding-top: 16px; position: relative; z-index: 1; }
+.pf-stat { flex: 1; text-align: center; border-right: 1px solid rgba(255,255,255,.15); }
+.pf-stat:last-child { border-right: none; }
+.pf-stat-num { font-family: 'Syne', sans-serif; font-size: 22px; font-weight: 800; color: var(--gold); }
+.pf-stat-lbl { font-size: 10px; opacity: .65; margin-top: 1px; }
+.info-card { background: var(--surface); border-radius: var(--radius); padding: 20px; border: 1.5px solid var(--border); margin-bottom: 14px; box-shadow: var(--shadow); }
+.info-card-title { font-size: 14px; font-weight: 700; color: var(--text); margin-bottom: 14px; display: flex; justify-content: space-between; align-items: center; }
+.info-row { display: flex; align-items: center; gap: 12px; padding: 9px 0; border-bottom: 1px solid var(--border); font-size: 13px; }
+.info-row:last-child { border-bottom: none; padding-bottom: 0; }
+.info-label { color: var(--muted); min-width: 110px; font-size: 12px; font-weight: 500; }
+.info-val { font-weight: 600; color: var(--text); }
+.info-input { flex: 1; background: var(--surface2); border: 1.5px solid var(--border); border-radius: 7px; padding: 7px 10px; font-size: 13px; color: var(--text); }
+.info-input:focus { border-color: var(--sky); }
+.lang-display { display: flex; flex-wrap: wrap; gap: 6px; }
+.lang-pill { background: rgba(0,87,184,.08); color: var(--blue); padding: 4px 10px; border-radius: 8px; font-size: 11px; font-weight: 700; border: 1px solid rgba(0,87,184,.15); }
+
+/* PHOTO UPLOAD */
+#photo-inp { display: none; }
+
+/* LOGOUT BTN */
+.logout-btn {
+  width: 100%; padding: 13px; border-radius: var(--radius-sm);
+  background: linear-gradient(135deg, #ef4444, #dc2626);
+  color: #fff; font-size: 14px; font-weight: 700;
+  margin-top: 10px; transition: var(--transition);
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+}
+.logout-btn:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(239,68,68,.35); }
+
+/* ADMIN */
+.admin-lock-card { max-width: 420px; margin: 40px auto; }
+.admin-lock-icon { font-size: 56px; text-align: center; margin-bottom: 14px; }
+.admin-section-card { background: #fffbeb; border: 2px solid rgba(244,169,0,.3); border-radius: var(--radius); padding: 22px; margin-bottom: 16px; }
+[data-theme="dark"] .admin-section-card { background: rgba(244,169,0,.06); }
+.admin-section-title { font-size: 14px; font-weight: 700; color: var(--text); margin-bottom: 14px; display: flex; align-items: center; gap: 7px; }
+.admin-row { display: flex; gap: 10px; margin-bottom: 12px; align-items: center; }
+.admin-row label { font-size: 12px; font-weight: 700; color: var(--text); min-width: 100px; }
+.admin-inp { flex: 1; background: var(--surface); border: 1.5px solid var(--border); border-radius: 8px; padding: 8px 10px; font-size: 13px; color: var(--text); }
+.admin-row .admin-inp:focus { border-color: var(--sky); }
+
+/* NOTIFICATIONS */
+.notif-panel {
+  position: fixed; top: var(--topbar); right: 10px;
+  width: 310px; background: var(--surface);
+  border-radius: var(--radius); border: 1.5px solid var(--border);
+  box-shadow: var(--shadow-lg); z-index: 500;
+  display: none;
+}
+.notif-panel.open { display: block; animation: slide-down .2s ease; }
+@keyframes slide-down { from { opacity:0; transform: translateY(-8px); } to { opacity:1; transform: none; } }
+.notif-head { padding: 14px 16px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+.notif-head h3 { font-size: 14px; font-weight: 700; color: var(--text); }
+.notif-clear { font-size: 11px; font-weight: 700; color: var(--blue); cursor: pointer; }
+.notif-item { display: flex; gap: 10px; padding: 12px 16px; border-bottom: 1px solid var(--border); }
+.notif-item:last-child { border-bottom: none; }
+.notif-unread-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--blue); margin-top: 5px; flex-shrink: 0; }
+.notif-text { font-size: 12px; color: var(--text); line-height: 1.5; }
+.notif-time { font-size: 10px; color: var(--muted); margin-top: 2px; }
+
+/* GROUP MODAL */
+.grp-modal {
+  position: fixed; inset: 0; background: rgba(0,10,40,.6);
+  backdrop-filter: blur(5px); z-index: 600; display: none;
+  align-items: center; justify-content: center; padding: 16px;
+}
+.grp-modal.open { display: flex; }
+.grp-box {
+  background: var(--surface); border-radius: 20px;
+  width: 100%; max-width: 520px; max-height: 88vh; overflow-y: auto;
+  box-shadow: 0 30px 80px rgba(0,0,0,.3);
+  animation: modal-in .25s cubic-bezier(.34,1.56,.64,1);
+}
+.grp-box-header {
+  background: linear-gradient(135deg, var(--navy), var(--blue));
+  padding: 22px 24px; border-radius: 20px 20px 0 0;
+  display: flex; justify-content: space-between; align-items: flex-start;
+}
+.grp-box-name { font-family: 'Syne', sans-serif; font-size: 18px; font-weight: 800; color: #fff; }
+.grp-box-sub { font-size: 12px; color: rgba(255,255,255,.65); margin-top: 3px; }
+.grp-close { width: 28px; height: 28px; border-radius: 50%; background: rgba(255,255,255,.15); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 16px; cursor: pointer; flex-shrink: 0; }
+.grp-box-body { padding: 22px; }
+.member-card { background: var(--surface2); border: 1.5px solid var(--border); border-radius: var(--radius-sm); padding: 14px; margin-bottom: 10px; }
+.member-card.empty-seat { border-style: dashed; text-align: center; padding: 18px; color: var(--muted); }
+.mc-top { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+.mc-av { width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 700; border: 2px solid var(--surface); flex-shrink: 0; }
+.mc-name { font-size: 14px; font-weight: 700; color: var(--text); }
+.mc-role { font-size: 11px; color: var(--muted); }
+.mc-details { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 8px; }
+.mc-detail { font-size: 11px; color: var(--text2); }
+.mc-detail span { color: var(--muted); }
+.mc-langs { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; }
+.mc-lang { background: rgba(0,87,184,.08); color: var(--blue); padding: 2px 8px; border-radius: 6px; font-size: 10px; font-weight: 700; }
+.interest-list { padding: 0 22px 22px; }
+.interest-title { font-size: 13px; font-weight: 700; color: var(--text); margin-bottom: 10px; }
+.ip-item { display: flex; align-items: center; gap: 10px; padding: 10px; background: var(--surface2); border-radius: 8px; margin-bottom: 7px; }
+.ip-av { width: 34px; height: 34px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; flex-shrink: 0; }
+.ip-name { font-size: 13px; font-weight: 700; color: var(--text); }
+.ip-branch { font-size: 11px; color: var(--muted); }
+
+/* SEARCH */
+.search-overlay {
+  display: none; position: fixed; inset: 0;
+  background: rgba(0,10,40,.6); backdrop-filter: blur(5px);
+  z-index: 700; align-items: flex-start; justify-content: center;
+  padding: 80px 16px 16px;
+}
+.search-overlay.open { display: flex; }
+.search-box {
+  background: var(--surface); border-radius: 16px;
+  width: 100%; max-width: 560px; overflow: hidden;
+  box-shadow: 0 24px 60px rgba(0,0,0,.25);
+  animation: modal-in .2s ease;
+}
+.search-input-row { display: flex; align-items: center; gap: 10px; padding: 14px 18px; border-bottom: 1px solid var(--border); }
+.search-inp-field { flex: 1; font-size: 16px; color: var(--text); background: none; }
+.search-results { max-height: 340px; overflow-y: auto; }
+.sr-item {
+  display: flex; align-items: center; gap: 12px;
+  padding: 12px 18px; border-bottom: 1px solid var(--border);
+  cursor: pointer; transition: var(--transition);
+}
+.sr-item:hover { background: var(--surface2); }
+.sr-icon { font-size: 20px; }
+.sr-name { font-size: 13px; font-weight: 700; color: var(--text); }
+.sr-sub { font-size: 11px; color: var(--muted); }
+.sr-type { font-size: 10px; font-weight: 700; color: var(--muted); margin-left: auto; }
+
+/* DARK MODE TOGGLE */
+.dark-toggle {
+  width: 44px; height: 24px; border-radius: 12px;
+  background: var(--border); position: relative; cursor: pointer;
+  transition: var(--transition);
+}
+.dark-toggle.on { background: var(--navy); }
+.dark-toggle-thumb {
+  width: 18px; height: 18px; border-radius: 50%;
+  background: #fff; position: absolute; top: 3px; left: 3px;
+  transition: var(--transition); box-shadow: 0 1px 4px rgba(0,0,0,.2);
+}
+.dark-toggle.on .dark-toggle-thumb { left: 23px; }
+
+/* TOAST */
+.toast {
+  position: fixed; bottom: 24px; left: 50%;
+  transform: translateX(-50%) translateY(80px);
+  background: var(--text); color: var(--bg);
+  padding: 11px 22px; border-radius: 30px;
+  font-size: 13px; font-weight: 600; z-index: 9999;
+  opacity: 0; transition: .3s cubic-bezier(.34,1.56,.64,1);
+  white-space: nowrap;
+}
+.toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+
+/* PROGRESS BARS */
+.progress-bar-wrap { margin: 6px 0; }
+.progress-bar-label { display: flex; justify-content: space-between; font-size: 11px; color: var(--muted); margin-bottom: 4px; }
+.progress-bar-bg { background: var(--border); border-radius: 10px; height: 6px; overflow: hidden; }
+.progress-bar-fill { height: 100%; border-radius: 10px; background: linear-gradient(90deg, var(--blue), var(--sky)); }
+
+/* UTIL */
+.btn { display: inline-flex; align-items: center; gap: 7px; padding: 9px 18px; border-radius: var(--radius-sm); font-size: 13px; font-weight: 700; transition: var(--transition); cursor: pointer; border: none; }
+.btn-navy { background: var(--navy); color: #fff; }
+.btn-navy:hover { background: var(--blue); }
+.btn-sky { background: var(--sky); color: #fff; }
+.btn-sky:hover { background: #009fd5; }
+.btn-gold { background: var(--gold); color: #7a5000; }
+.btn-gold:hover { background: #ffba1a; }
+.btn-outline { background: transparent; border: 1.5px solid var(--border); color: var(--text); }
+.btn-outline:hover { border-color: var(--sky); color: var(--sky); }
+.btn-danger { background: #ef4444; color: #fff; }
+.btn-danger:hover { background: #dc2626; }
+.btn-sm { padding: 6px 12px; font-size: 12px; }
+.flex-center { display: flex; align-items: center; justify-content: center; }
+.gap-8 { gap: 8px; }
+.mt-4 { margin-top: 16px; }
+.mt-2 { margin-top: 8px; }
+.text-sm { font-size: 12px; }
+.text-muted { color: var(--muted); }
+.hidden { display: none !important; }
+.c-blue { background: #dbeafe; color: #1d4ed8; }
+.c-green { background: #d1fae5; color: #065f46; }
+.c-gold { background: #fef3c7; color: #92400e; }
+.c-red { background: #fee2e2; color: #991b1b; }
+.c-purple { background: #ede9fe; color: #5b21b6; }
+.c-sky { background: #e0f7ff; color: #0369a1; }
+[data-theme="dark"] .c-blue { background: rgba(29,78,216,.2); color: #93c5fd; }
+[data-theme="dark"] .c-green { background: rgba(6,95,70,.2); color: #6ee7b7; }
+[data-theme="dark"] .c-gold { background: rgba(146,64,14,.2); color: var(--gold); }
+[data-theme="dark"] .c-red { background: rgba(153,27,27,.2); color: #fca5a5; }
+[data-theme="dark"] .c-purple { background: rgba(91,33,182,.2); color: #c4b5fd; }
+[data-theme="dark"] .c-sky { background: rgba(3,105,161,.2); color: var(--sky); }
+
+/* =====================================================
+   CUSTOM CURSOR
+   ===================================================== */
+*, *::before, *::after { cursor: none !important; }
+
+#cursor-dot {
+  position: fixed;
+  width: 10px; height: 10px;
+  border-radius: 50%;
+  background: var(--gold);
+  pointer-events: none;
+  z-index: 99999;
+  transform: translate(-50%, -50%);
+  transition: width .15s, height .15s, background .15s;
+  mix-blend-mode: normal;
+  box-shadow: 0 0 8px rgba(244,169,0,.7);
+}
+#cursor-ring {
+  position: fixed;
+  width: 34px; height: 34px;
+  border-radius: 50%;
+  border: 2px solid rgba(0,87,184,.6);
+  pointer-events: none;
+  z-index: 99998;
+  transform: translate(-50%, -50%);
+  transition: width .2s, height .2s, border-color .2s, opacity .2s;
+}
+body:has(button:hover) #cursor-dot,
+body:has(a:hover) #cursor-dot,
+body:has(.nav-item:hover) #cursor-dot,
+body:has(.act-card:hover) #cursor-dot {
+  width: 16px; height: 16px;
+  background: #fff;
+  box-shadow: 0 0 14px rgba(244,169,0,.9);
+}
+body:has(button:hover) #cursor-ring,
+body:has(a:hover) #cursor-ring,
+body:has(.nav-item:hover) #cursor-ring,
+body:has(.act-card:hover) #cursor-ring {
+  width: 46px; height: 46px;
+  border-color: rgba(244,169,0,.7);
+}
+body:has(input:focus) #cursor-dot { background: var(--sky); }
+body:has(input:focus) #cursor-ring { border-color: rgba(0,163,224,.6); }
+
+/* Hide on mobile */
+@media (max-width: 768px) {
+  #cursor-dot, #cursor-ring { display: none; }
+  *, *::before, *::after { cursor: auto !important; }
+}
+
+/* =====================================================
+   PASSWORD STRENGTH
+   ===================================================== */
+.pass-strength-wrap {
+  margin-top: 8px;
+}
+.pass-strength-bar-bg {
+  height: 5px; border-radius: 5px;
+  background: var(--border); overflow: hidden; margin-bottom: 6px;
+}
+.pass-strength-bar {
+  height: 100%; border-radius: 5px;
+  width: 0; transition: width .4s cubic-bezier(.4,0,.2,1), background .3s;
+}
+.pass-strength-label {
+  font-size: 11px; font-weight: 700; margin-bottom: 8px;
+}
+.pass-rules {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 4px 10px; margin-top: 6px;
+}
+.pass-rule {
+  display: flex; align-items: center; gap: 5px;
+  font-size: 11px; color: var(--muted);
+  transition: color .2s;
+}
+.pass-rule.ok { color: #10b981; }
+.pass-rule-icon { font-size: 11px; min-width: 14px; }
+.pass-example-box {
+  background: var(--surface2);
+  border: 1.5px solid var(--border);
+  border-radius: 10px; padding: 12px 14px;
+  margin-top: 10px; font-size: 12px;
+}
+.pass-example-box .ex-title {
+  font-weight: 700; color: var(--text); margin-bottom: 7px;
+  font-size: 11px; text-transform: uppercase; letter-spacing: .4px;
+}
+.ex-row {
+  display: flex; align-items: center; gap: 8px;
+  padding: 5px 0; border-bottom: 1px solid var(--border);
+}
+.ex-row:last-child { border-bottom: none; padding-bottom: 0; }
+.ex-pass { font-family: monospace; font-size: 13px; font-weight: 700; flex: 1; }
+.ex-badge { font-size: 10px; font-weight: 700; padding: 2px 8px; border-radius: 8px; white-space: nowrap; }
+.ex-tip { font-size: 10px; color: var(--muted); }
+
+</style>
+</head>
+<body>
+<!-- CUSTOM CURSOR -->
+<div id="cursor-dot"></div>
+<div id="cursor-ring"></div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<!-- =====================================================
+   LANDING PAGE
+   ===================================================== -->
+<div class="page active" id="pg-land">
+  <div class="land-dots"></div>
+  <nav class="land-nav">
+    <div class="nav-brand">
+      <div class="nav-brand-logo">AU</div>
+      <div class="nav-brand-name">Adani <em>Student Hub</em></div>
+    </div>
+    <div class="nav-actions">
+      <span class="nav-link" onclick="showPage('pg-feat')">Features</span>
+      <span class="nav-link" onclick="showPage('pg-act')">Activities</span>
+      <button class="btn-cta" onclick="openModal('login')">Sign In</button>
+      <button class="btn-cta" onclick="openModal('register')" style="background:rgba(255,255,255,.15);color:#fff;box-shadow:none;">Register</button>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-text">
+      <div class="hero-chip"><div class="hero-chip-dot"></div> Adani University's Student Platform</div>
+      <h1>
+        Connect with your <span class="accent">Campus.</span><br>
+        <span class="line2">Compete. Collaborate.</span>
+      </h1>
+      <p class="hero-desc">Join hackathons, coding battles and tech events with teammates from Adani University. Group matching, real-time chat, leaderboards and more.</p>
+      <div class="hero-btns">
+        <button class="btn-hero-primary" onclick="openModal('register')">🚀 Get Started Free</button>
+        <button class="btn-hero-secondary" onclick="showPage('pg-act')">Browse Activities →</button>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat-item"><div class="hero-stat-num">6,200+</div><div class="hero-stat-lbl">Students</div></div>
+        <div class="hero-stat-item"><div class="hero-stat-num">340+</div><div class="hero-stat-lbl">Groups</div></div>
+        <div class="hero-stat-item"><div class="hero-stat-num">48</div><div class="hero-stat-lbl">Activities</div></div>
+        <div class="hero-stat-item"><div class="hero-stat-num">₹15L+</div><div class="hero-stat-lbl">Prizes</div></div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hv-card hv-card-1">
+        <div class="hv-label">Live Activity</div>
+        <div class="hv-title">Smart India Hackathon</div>
+        <div class="hv-sub">342 students registered</div>
+        <div class="hv-prize">₹1,00,000</div>
+        <div class="hv-members">
+          <div class="hv-av" style="background:#1e40af;">AP</div>
+          <div class="hv-av" style="background:#065f46;">NS</div>
+          <div class="hv-av" style="background:#7c3aed;">VM</div>
+          <div class="hv-av" style="background:#9a3412;">+18</div>
+        </div>
+      </div>
+      <div class="hv-card hv-card-2">
+        <div class="hv-label">Group Chat</div>
+        <div class="hv-title">Code Ninjas</div>
+        <div class="hv-sub">💬 Active now · 4/5</div>
+      </div>
+      <div class="hv-card hv-card-3">
+        <div class="hv-label">Leaderboard</div>
+        <div class="hv-title">🏆 Rank #12</div>
+        <div class="hv-sub">1,240 pts</div>
+      </div>
+      <div class="hero-cube">
+        <div class="cube">
+          <div class="cube-face cf-f">💻</div>
+          <div class="cube-face cf-b">🏆</div>
+          <div class="cube-face cf-l">🚀</div>
+          <div class="cube-face cf-r">🤝</div>
+          <div class="cube-face cf-t">⚡</div>
+          <div class="cube-face cf-b2">🎓</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MARQUEE -->
+  <div class="marquee-wrap">
+    <div class="marquee-track" id="marquee">
+      <span class="marquee-item"><div class="marquee-dot"></div> Smart India Hackathon · Apr 15</span>
+      <span class="marquee-item"><div class="marquee-dot"></div> Python Battle Royale · Apr 20</span>
+      <span class="marquee-item"><div class="marquee-dot"></div> AI Innovation Expo · May 1</span>
+      <span class="marquee-item"><div class="marquee-dot"></div> DSA Sprint Challenge · Apr 22</span>
+      <span class="marquee-item"><div class="marquee-dot"></div> Frontend Blitz · May 5</span>
+      <span class="marquee-item"><div class="marquee-dot"></div> Cyber Security CTF · May 8</span>
+      <span class="marquee-item"><div class="marquee-dot"></div> Smart India Hackathon · Apr 15</span>
+      <span class="marquee-item"><div class="marquee-dot"></div> Python Battle Royale · Apr 20</span>
+      <span class="marquee-item"><div class="marquee-dot"></div> AI Innovation Expo · May 1</span>
+      <span class="marquee-item"><div class="marquee-dot"></div> DSA Sprint Challenge · Apr 22</span>
+      <span class="marquee-item"><div class="marquee-dot"></div> Frontend Blitz · May 5</span>
+      <span class="marquee-item"><div class="marquee-dot"></div> Cyber Security CTF · May 8</span>
+    </div>
+  </div>
+
+  <!-- FEATURES -->
+  <div class="land-section">
+    <div class="section-head">
+      <div class="section-tag">🛠️ Platform Features</div>
+      <h2>Everything a student needs</h2>
+      <p>Built specifically for Adani University students to collaborate, compete and grow together</p>
+    </div>
+    <div class="feats-wrap">
+      <div class="feats-grid">
+        <div class="feat-card"><div class="feat-icon" style="background:#dbeafe;">👥</div><h3>Smart Group Matching</h3><p>Auto-match with 4 students from the same activity. View every member's full profile.</p></div>
+        <div class="feat-card"><div class="feat-icon" style="background:#d1fae5;">💬</div><h3>Group Chat + File Sharing</h3><p>Real-time group messaging with file uploads — PDFs, images, code files, documents.</p></div>
+        <div class="feat-card"><div class="feat-icon" style="background:#fef3c7;">🏆</div><h3>Live Leaderboard</h3><p>Track points across all competitions. Bronze, Silver, Gold medals for top performers.</p></div>
+        <div class="feat-card"><div class="feat-icon" style="background:#ede9fe;">🔔</div><h3>Smart Notifications</h3><p>Never miss a registration deadline, group invite, or activity announcement.</p></div>
+        <div class="feat-card"><div class="feat-icon" style="background:#fee2e2;">📅</div><h3>Event Calendar</h3><p>Visual calendar with all hackathons, contests and workshops. Click any date for details.</p></div>
+        <div class="feat-card"><div class="feat-icon" style="background:#e0f7ff;">📊</div><h3>Analytics Dashboard</h3><p>Track your participation rate, points earned, and rank over time with live graphs.</p></div>
+        <div class="feat-card"><div class="feat-icon" style="background:#fef3c7;">🔍</div><h3>Search & Filter</h3><p>Find activities by coding language, event type, date. Find teammates by branch.</p></div>
+        <div class="feat-card"><div class="feat-icon" style="background:#d1fae5;">🌙</div><h3>Dark Mode</h3><p>Easy on the eyes for late-night coding sessions. Auto-remembers your preference.</p></div>
+      </div>
+      <div style="text-align:center;margin-top:32px;">
+        <button class="btn btn-navy" onclick="showPage('pg-feat')">View All Features →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ACTIVITIES -->
+  <div class="land-section alt" id="land-acts">
+    <div class="section-head">
+      <div class="section-tag">🔥 Upcoming Events</div>
+      <h2>Activities happening now</h2>
+      <p>Join hackathons, coding wars, AI showcases, and workshops. Win prizes, earn points.</p>
+    </div>
+    <div class="acts-grid">
+      <div class="act-card">
+        <div class="act-card-top"></div>
+        <div class="act-card-body">
+          <div class="act-badge c-blue">⚡ Hackathon</div>
+          <h3>Smart India Hackathon 2025</h3>
+          <p>Build real solutions for government problems. Open to all branches. Team of 5.</p>
+          <div class="act-meta"><span class="act-date">📅 Apr 15, 2025</span><span class="act-prize">₹1,00,000</span></div>
+        </div>
+        <button class="act-see-more" onclick="openModal('register')">See More & Join →</button>
+      </div>
+      <div class="act-card">
+        <div class="act-card-top green"></div>
+        <div class="act-card-body">
+          <div class="act-badge c-green">💻 Coding War</div>
+          <h3>Python Battle Royale</h3>
+          <p>48-hour Python coding competition. From beginner to advanced tracks available.</p>
+          <div class="act-meta"><span class="act-date">📅 Apr 20, 2025</span><span class="act-prize">₹25,000</span></div>
+        </div>
+        <button class="act-see-more" onclick="openModal('register')">See More & Join →</button>
+      </div>
+      <div class="act-card">
+        <div class="act-card-top gold"></div>
+        <div class="act-card-body">
+          <div class="act-badge c-gold">🤖 AI Showcase</div>
+          <h3>AI Innovation Expo 2025</h3>
+          <p>Present your AI/ML project to industry experts. Networking + prize money.</p>
+          <div class="act-meta"><span class="act-date">📅 May 1, 2025</span><span class="act-prize">₹50,000</span></div>
+        </div>
+        <button class="act-see-more" onclick="openModal('register')">See More & Join →</button>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:28px;">
+      <button class="btn btn-navy" onclick="showPage('pg-act')">View All 48 Activities →</button>
+    </div>
+  </div>
+
+  <!-- HOW IT WORKS -->
+  <div class="land-section">
+    <div class="section-head">
+      <div class="section-tag">⚡ How It Works</div>
+      <h2>Up and running in minutes</h2>
+    </div>
+    <div class="steps-grid">
+      <div class="step-card"><div class="step-num">1</div><h3>Create Your Profile</h3><p>Register with your university ID, branch, year, and coding languages. Takes 2 minutes.</p></div>
+      <div class="step-card"><div class="step-num">2</div><h3>Choose an Activity</h3><p>Browse hackathons, DSA contests, workshops and more. Click "Join Group" on any activity.</p></div>
+      <div class="step-card"><div class="step-num">3</div><h3>Get Matched</h3><p>We auto-match you with 4 other students from the same activity into a group of 5.</p></div>
+      <div class="step-card"><div class="step-num">4</div><h3>Compete & Win</h3><p>Chat, share files, track progress, climb the leaderboard and collect prizes together!</p></div>
+    </div>
+  </div>
+
+  <div class="land-footer">
+    <div class="land-footer-top">
+      <strong>Adani Student Hub</strong> — Official collaborative platform for Adani University students<br>
+      Ahmedabad, Gujarat, India
+    </div>
+    <div>© 2025 Adani University · Built for students, by students · All rights reserved</div>
+  </div>
+</div>
+
+<!-- =====================================================
+   FEATURES DETAIL PAGE
+   ===================================================== -->
+<div class="page" id="pg-feat">
+  <div class="inner-page-header">
+    <div style="max-width:1200px;margin:0 auto;">
+      <div class="back-link" onclick="showPage('pg-land')">← Back to Home</div>
+      <h1>All Platform Features</h1>
+      <p>Everything built into Adani Student Hub to help you succeed academically and professionally</p>
+    </div>
+  </div>
+  <div class="inner-content">
+    <div class="feats-grid">
+      <div class="feat-card"><div class="feat-icon" style="background:#dbeafe;">👤</div><h3>Smart Student Profile</h3><p>Complete profile with name, university, branch, year, UID, email, phone, coding languages, competition history, and achievement badges.</p></div>
+      <div class="feat-card"><div class="feat-icon" style="background:#d1fae5;">👥</div><h3>Auto Group Formation</h3><p>Groups of exactly 5 students auto-matched by activity. See empty seats, full member profiles, and interest waitlists.</p></div>
+      <div class="feat-card"><div class="feat-icon" style="background:#ede9fe;">💬</div><h3>Group Chat</h3><p>Real-time messaging. Supports text, emojis, file uploads (PDF, images, code, ZIP, Excel, Word). Typing indicators and read receipts.</p></div>
+      <div class="feat-card"><div class="feat-icon" style="background:#fef3c7;">📁</div><h3>File Library</h3><p>All shared files stored and organized. Filter by file type. Download at any time. Group-specific storage.</p></div>
+      <div class="feat-card"><div class="feat-icon" style="background:#fee2e2;">🏆</div><h3>Live Leaderboard</h3><p>Full student rankings by competition points. Earn points by joining and winning activities. Medals for top 3.</p></div>
+      <div class="feat-card"><div class="feat-icon" style="background:#e0f7ff;">📅</div><h3>Event Calendar</h3><p>Monthly calendar view. Click dates to see events. Upcoming events sidebar with deadlines and descriptions.</p></div>
+      <div class="feat-card"><div class="feat-icon" style="background:#dbeafe;">🔔</div><h3>Notification System</h3><p>Bell icon with badge count. Notifications for group invites, activity reminders, leaderboard changes, new messages.</p></div>
+      <div class="feat-card"><div class="feat-icon" style="background:#d1fae5;">🔍</div><h3>Global Search</h3><p>Search across students, groups, activities, and files instantly with real-time suggestions.</p></div>
+      <div class="feat-card"><div class="feat-icon" style="background:#ede9fe;">📊</div><h3>Analytics Dashboard</h3><p>Participation stats, points over time, branch comparison charts, activity completion tracking.</p></div>
+      <div class="feat-card"><div class="feat-icon" style="background:#fef3c7;">🏅</div><h3>Badges & Achievements</h3><p>Earn badges for milestones — First Hackathon, DSA Champion, Streak Winner, and many more.</p></div>
+      <div class="feat-card"><div class="feat-icon" style="background:#fee2e2;">🌙</div><h3>Dark / Light Mode</h3><p>Full dark mode support with smooth transitions. Your preference is saved automatically.</p></div>
+      <div class="feat-card"><div class="feat-icon" style="background:#e0f7ff;">⚙️</div><h3>Admin Panel</h3><p>Passkey-protected admin interface. Add activities, manage users, monitor groups, view platform stats. Change passkey anytime.</p></div>
+      <div class="feat-card"><div class="feat-icon" style="background:#dbeafe;">📱</div><h3>Mobile Responsive</h3><p>Fully responsive across all screen sizes. Works perfectly on phones, tablets, and desktops.</p></div>
+      <div class="feat-card"><div class="feat-icon" style="background:#fef3c7;">🔐</div><h3>Secure Authentication</h3><p>Registration + login with password protection, form validation, session management. Admin passkey system.</p></div>
+    </div>
+    <div style="text-align:center;margin-top:30px;">
+      <button class="btn btn-navy" onclick="openModal('register')">Get Started Free →</button>
+    </div>
+  </div>
+</div>
+
+<!-- =====================================================
+   ACTIVITIES DETAIL PAGE
+   ===================================================== -->
+<div class="page" id="pg-act">
+  <div class="inner-page-header">
+    <div style="max-width:1200px;margin:0 auto;">
+      <div class="back-link" onclick="showPage('pg-land')">← Back to Home</div>
+      <h1>All Activities 🔥</h1>
+      <p>48 activities across hackathons, coding wars, AI showcases, workshops and more</p>
+    </div>
+  </div>
+  <div class="inner-content">
+    <div class="filter-bar">
+      <button class="filter-btn active" onclick="xFilt('All',this)">All</button>
+      <button class="filter-btn" onclick="xFilt('Hackathon',this)">⚡ Hackathon</button>
+      <button class="filter-btn" onclick="xFilt('Coding',this)">💻 Coding War</button>
+      <button class="filter-btn" onclick="xFilt('DSA',this)">🎯 DSA</button>
+      <button class="filter-btn" onclick="xFilt('AI',this)">🤖 AI/ML</button>
+      <button class="filter-btn" onclick="xFilt('Workshop',this)">📚 Workshop</button>
+    </div>
+    <div class="acts-grid" id="acts-page-grid" style="max-width:none;"></div>
+  </div>
+</div>
+
+<!-- =====================================================
+   REGISTRATION/LOGIN MODAL
+   ===================================================== -->
+<div class="modal-overlay" id="auth-overlay">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-logo">
+        <div class="modal-logo-box">AU</div>
+        <div class="modal-logo-name">Adani <em>Student Hub</em></div>
+      </div>
+      <h2 id="modal-title">Create Your Account</h2>
+      <p id="modal-sub">Join 6,200+ Adani University students</p>
+    </div>
+    <div class="modal-tabs">
+      <button class="modal-tab active" id="tab-reg" onclick="switchTab('register')">Register</button>
+      <button class="modal-tab" id="tab-login" onclick="switchTab('login')">Sign In</button>
+    </div>
+    <div class="modal-body">
+      <!-- REGISTER -->
+      <div id="reg-form">
+        <div class="step-indicator">
+          <div class="si-dot active" id="si1"></div>
+          <div class="si-dot" id="si2"></div>
+          <div class="si-dot" id="si3"></div>
+        </div>
+        <!-- STEP 1 -->
+        <div class="reg-step active" id="rs1">
+          <div class="step-title">👤 Personal Info</div>
+          <div class="step-sub">Step 1 of 3 · Basic details</div>
+          <div class="field"><label>Full Name *</label><input class="field-input" type="text" id="r-name" placeholder="e.g. Priya Sharma"><div class="field-error" id="err-name">Please enter your full name</div></div>
+          <div class="field"><label>Mobile Number *</label><div class="phone-input-wrap"><div class="phone-prefix">🇮🇳 +91</div><input class="field-input" type="tel" id="r-mob" placeholder="9876543210" maxlength="10" style="flex:1;"></div><div class="field-error" id="err-mob">Enter a valid 10-digit number</div></div>
+          <div class="field"><label>Email Address *</label><input class="field-input" type="email" id="r-email" placeholder="name@adaniuniversity.ac.in"><div class="field-error" id="err-email">Enter a valid email address</div></div>
+        </div>
+        <!-- STEP 2 -->
+        <div class="reg-step" id="rs2">
+          <div class="step-title">🎓 University Details</div>
+          <div class="step-sub">Step 2 of 3 · Academic information</div>
+          <div class="field"><label>University *</label><select class="field-input" id="r-uni"><option value="">Select University</option><option>Adani University, Ahmedabad</option><option>DAIICT, Gandhinagar</option><option>PDEU, Gandhinagar</option><option>Other</option></select><div class="field-error" id="err-uni">Please select your university</div></div>
+          <div class="field-row">
+            <div class="field"><label>Branch *</label><select class="field-input" id="r-branch"><option value="">Branch</option><option>CSE</option><option>CSE/AI</option><option>CSE/DS</option><option>ECE</option><option>IT</option><option>Mechanical</option><option>Civil</option><option>MBA</option></select><div class="field-error" id="err-branch">Select branch</div></div>
+            <div class="field"><label>Year *</label><select class="field-input" id="r-year"><option value="">Year</option><option>1st Year</option><option>2nd Year</option><option>3rd Year</option><option>4th Year</option></select><div class="field-error" id="err-year">Select year</div></div>
+          </div>
+          <div class="field"><label>University ID *</label><input class="field-input" type="text" id="r-uid" placeholder="e.g. AU2024CS001"><div class="field-error" id="err-uid">Enter your university ID</div></div>
+        </div>
+        <!-- STEP 3 -->
+        <div class="reg-step" id="rs3">
+          <div class="step-title">💻 Skills & Password</div>
+          <div class="step-sub">Step 3 of 3 · Almost there!</div>
+          <div class="field">
+            <label>Preferred Coding Languages</label>
+            <div class="lang-chips">
+              <div class="lang-chip" onclick="toggleLang(this)">Python</div><div class="lang-chip" onclick="toggleLang(this)">Java</div><div class="lang-chip" onclick="toggleLang(this)">C++</div><div class="lang-chip" onclick="toggleLang(this)">JavaScript</div><div class="lang-chip" onclick="toggleLang(this)">C</div><div class="lang-chip" onclick="toggleLang(this)">Go</div><div class="lang-chip" onclick="toggleLang(this)">SQL</div><div class="lang-chip" onclick="toggleLang(this)">Kotlin</div><div class="lang-chip" onclick="toggleLang(this)">Swift</div><div class="lang-chip" onclick="toggleLang(this)">Rust</div>
+            </div>
+          </div>
+          <div class="field"><label>Goal</label><select class="field-input" id="r-goal"><option value="">What's your goal?</option><option>Win hackathons & earn prizes</option><option>Improve competitive coding</option><option>Network with students</option><option>Build resume projects</option><option>Get placed in top companies</option></select></div>
+          <div class="field">
+            <label>Create Password *</label>
+            <div class="pass-wrap">
+              <input class="field-input" type="password" id="r-pass" placeholder="Min 6 characters" oninput="checkPassStrength(this.value)" autocomplete="new-password">
+              <button class="pass-toggle" onclick="togglePass('r-pass',this)" type="button">👁</button>
+            </div>
+            <div class="field-error" id="err-pass">Password must be at least 6 characters</div>
+            <div class="pass-strength-wrap" id="pass-strength-wrap" style="display:none;">
+              <div class="pass-strength-bar-bg">
+                <div class="pass-strength-bar" id="pass-bar"></div>
+              </div>
+              <div class="pass-strength-label" id="pass-label"></div>
+              <div class="pass-rules">
+                <div class="pass-rule" id="rule-len"><span class="pass-rule-icon">○</span> Min 8 characters</div>
+                <div class="pass-rule" id="rule-upper"><span class="pass-rule-icon">○</span> Uppercase letter</div>
+                <div class="pass-rule" id="rule-lower"><span class="pass-rule-icon">○</span> Lowercase letter</div>
+                <div class="pass-rule" id="rule-num"><span class="pass-rule-icon">○</span> Number (0–9)</div>
+                <div class="pass-rule" id="rule-special"><span class="pass-rule-icon">○</span> Special char (!@#$)</div>
+                <div class="pass-rule" id="rule-noname"><span class="pass-rule-icon">○</span> Not your name</div>
+              </div>
+              <div class="pass-example-box">
+                <div class="ex-title">💡 Password Examples</div>
+                <div class="ex-row">
+                  <span class="ex-pass" style="color:#ef4444;">password123</span>
+                  <span class="ex-badge" style="background:#fee2e2;color:#991b1b;">Weak</span>
+                  <span class="ex-tip">Too common</span>
+                </div>
+                <div class="ex-row">
+                  <span class="ex-pass" style="color:#f59e0b;">Priya@2025</span>
+                  <span class="ex-badge" style="background:#fef3c7;color:#92400e;">Fair</span>
+                  <span class="ex-tip">Uses your name</span>
+                </div>
+                <div class="ex-row">
+                  <span class="ex-pass" style="color:#10b981;">AU#Code$789</span>
+                  <span class="ex-badge" style="background:#d1fae5;color:#065f46;">Strong</span>
+                  <span class="ex-tip">Mix of all types ✅</span>
+                </div>
+                <div class="ex-row">
+                  <span class="ex-pass" style="color:#0057B8;">H@ck3r!AU2025</span>
+                  <span class="ex-badge" style="background:#dbeafe;color:#1d4ed8;">Very Strong</span>
+                  <span class="ex-tip">Long + complex ✅</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- SUCCESS -->
+        <div class="reg-step" id="rs-success">
+          <div class="success-panel">
+            <div class="success-icon">🎉</div>
+            <h2>Account Created!</h2>
+            <p>Welcome to Adani Student Hub. Your profile is ready.</p>
+            <button class="btn-enter-dash" onclick="goDash()">Enter Dashboard →</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- LOGIN -->
+      <div id="login-form" style="display:none;">
+        <div class="field"><label>Email / University ID</label><input class="field-input" type="text" id="l-email" placeholder="email or university ID"></div>
+        <div class="field"><label>Password</label><div class="pass-wrap"><input class="field-input" type="password" id="l-pass" placeholder="Your password"><button class="pass-toggle" onclick="togglePass('l-pass',this)" type="button">👁</button></div></div>
+        <div style="display:flex;justify-content:flex-end;margin-top:4px;margin-bottom:12px;"><span style="font-size:12px;color:var(--blue);cursor:pointer;" onclick="showToast('Password reset link sent!')">Forgot password?</span></div>
+        <button class="btn btn-navy" style="width:100%;padding:12px;font-size:14px;" onclick="doLogin()">Sign In →</button>
+        <div style="text-align:center;margin-top:14px;font-size:12px;color:var(--muted);">Don't have an account? <span style="color:var(--blue);cursor:pointer;font-weight:700;" onclick="switchTab('register')">Register free</span></div>
+      </div>
+    </div>
+
+    <!-- REG FOOTER -->
+    <div class="modal-footer" id="reg-footer">
+      <button class="btn-back" id="reg-back" onclick="regStep(-1)">← Back</button>
+      <span class="step-of" id="step-of">Step 1 of 3</span>
+      <button class="btn-next" id="reg-next" onclick="regStep(1)">Next →</button>
+    </div>
+  </div>
+</div>
+
+<!-- =====================================================
+   DASHBOARD
+   ===================================================== -->
+<div class="page" id="pg-dash">
+  <!-- TOPBAR -->
+  <div class="dash-topbar">
+    <div class="tb-left">
+      <button class="hamburger" onclick="toggleSidebar()">☰</button>
+      <div class="tb-brand">
+        <div class="tb-brand-box">AU</div>
+        <div class="tb-brand-name">Adani <em>Hub</em></div>
+      </div>
+    </div>
+    <div class="tb-right">
+      <div class="tb-icon-btn" onclick="openSearch()" title="Search (Ctrl+K)">🔍</div>
+      <div class="tb-icon-btn" onclick="toggleNotif()" title="Notifications">
+        🔔<div class="notif-badge" id="notif-badge"></div>
+      </div>
+      <div style="display:flex;align-items:center;gap:6px;" title="Dark mode">
+        <span style="font-size:14px;">🌙</span>
+        <div class="dark-toggle" id="dark-toggle" onclick="toggleDark()">
+          <div class="dark-toggle-thumb"></div>
+        </div>
+      </div>
+      <div class="tb-avatar" id="tb-av" onclick="switchView('profile',null)">P</div>
+    </div>
+  </div>
+
+  <div class="dash-body">
+    <!-- SIDEBAR -->
+    <div class="dash-sidebar" id="dash-sidebar">
+      <div class="sidebar-inner">
+        <div class="sidebar-section">Menu</div>
+        <div class="nav-item active" onclick="switchView('home',this)"><span class="ni">🏠</span><span>Dashboard</span></div>
+        <div class="nav-item" onclick="switchView('activities',this)"><span class="ni">⚡</span><span>Activities</span></div>
+        <div class="nav-item" onclick="switchView('groups',this)"><span class="ni">👥</span><span>Groups</span></div>
+        <div class="nav-item" onclick="switchView('chat',this)"><span class="ni">💬</span><span>Chat</span><span class="n-badge">3</span></div>
+        <div class="sidebar-section">Resources</div>
+        <div class="nav-item" onclick="switchView('files',this)"><span class="ni">📁</span><span>Files</span></div>
+        <div class="nav-item" onclick="switchView('leaderboard',this)"><span class="ni">🏆</span><span>Leaderboard</span></div>
+        <div class="nav-item" onclick="switchView('calendar',this)"><span class="ni">📅</span><span>Calendar</span></div>
+        <div class="sidebar-section">Account</div>
+        <div class="nav-item" onclick="switchView('admin',this)"><span class="ni">⚙️</span><span>Admin Panel</span></div>
+      </div>
+      <div class="sidebar-profile" onclick="switchView('profile',null)">
+        <div class="sp-av" id="sb-av">P</div>
+        <div>
+          <div class="sp-name" id="sb-name">Priya Sharma</div>
+          <div class="sp-role" id="sb-role">CSE/AI · 3rd Year</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MAIN VIEWS -->
+    <div class="dash-main">
+
+      <!-- ===== HOME VIEW ===== -->
+      <div class="view active" id="v-home">
+        <div class="view-top">
+          <div><h1 id="v-greeting">👋 Good morning, Priya!</h1><p>Here's what's happening on campus today</p></div>
+          <div style="display:flex;gap:8px;align-items:center;">
+            <button class="btn btn-gold btn-sm" onclick="switchView('activities',null)">⚡ Join Activity</button>
+          </div>
+        </div>
+        <div class="view-body">
+          <div class="metrics">
+            <div class="metric"><div class="metric-icon">🏆</div><div class="metric-num" style="color:var(--gold);">#12</div><div class="metric-lbl">Your Rank</div><div class="metric-trend trend-up">▲ 3 this week</div></div>
+            <div class="metric"><div class="metric-icon">👥</div><div class="metric-num" style="color:var(--blue);">2</div><div class="metric-lbl">My Groups</div><div class="metric-trend trend-same">● Active</div></div>
+            <div class="metric"><div class="metric-icon">⚡</div><div class="metric-num" style="color:#10b981;">5</div><div class="metric-lbl">Activities Joined</div><div class="metric-trend trend-up">▲ 1 new</div></div>
+            <div class="metric"><div class="metric-icon">⭐</div><div class="metric-num">1,240</div><div class="metric-lbl">Total Points</div><div class="metric-trend trend-up">▲ 240 today</div></div>
+          </div>
+          <div class="two-col">
+            <div class="card">
+              <div class="card-title">🔥 Live Activities <span class="card-action" onclick="switchView('activities',null)">View All</span></div>
+              <div class="feed-item"><div class="feed-av" style="background:#dbeafe;">⚡</div><div class="feed-info"><div class="feed-name">Smart India Hackathon</div><div class="feed-sub">Apr 15 · 342 joined</div></div><span class="tag c-blue">Live</span></div>
+              <div class="feed-item"><div class="feed-av" style="background:#d1fae5;">💻</div><div class="feed-info"><div class="feed-name">Python Battle Royale</div><div class="feed-sub">Apr 20 · 180 joined</div></div><span class="tag c-green">Open</span></div>
+              <div class="feed-item"><div class="feed-av" style="background:#fef3c7;">🤖</div><div class="feed-info"><div class="feed-name">AI Innovation Expo</div><div class="feed-sub">May 1 · 95 joined</div></div><span class="tag c-gold">Soon</span></div>
+              <div class="feed-item"><div class="feed-av" style="background:#ede9fe;">🎯</div><div class="feed-info"><div class="feed-name">DSA Sprint Challenge</div><div class="feed-sub">Apr 22 · 210 joined</div></div><span class="tag c-purple">Open</span></div>
+            </div>
+            <div class="card">
+              <div class="card-title">👥 My Groups <span class="card-action" onclick="switchView('groups',null)">View All</span></div>
+              <div class="feed-item"><div class="feed-av" style="background:#eef2ff;font-size:12px;font-weight:700;color:var(--navy);">CN</div><div class="feed-info"><div class="feed-name">Code Ninjas</div><div class="feed-sub">Python Battle Royale · 4/5</div></div><button class="btn btn-sky btn-sm" onclick="switchView('chat',null)">Chat</button></div>
+              <div class="feed-item"><div class="feed-av" style="background:#eef2ff;font-size:12px;font-weight:700;color:var(--navy);">SC</div><div class="feed-info"><div class="feed-name">Smart City Squad</div><div class="feed-sub">Smart City Hack · 5/5</div></div><button class="btn btn-sky btn-sm" onclick="switchView('chat',null)">Chat</button></div>
+              <div style="margin-top:12px;">
+                <div style="font-size:13px;font-weight:700;color:var(--text);margin-bottom:8px;">Progress</div>
+                <div class="progress-bar-wrap"><div class="progress-bar-label"><span>Python Battle Royale</span><span>60%</span></div><div class="progress-bar-bg"><div class="progress-bar-fill" style="width:60%"></div></div></div>
+                <div class="progress-bar-wrap"><div class="progress-bar-label"><span>Smart City Hackathon</span><span>35%</span></div><div class="progress-bar-bg"><div class="progress-bar-fill" style="width:35%"></div></div></div>
+              </div>
+            </div>
+          </div>
+          <div class="two-col mt-4">
+            <div class="card">
+              <div class="card-title">🏅 Top Students</div>
+              <div class="feed-item"><span style="font-size:20px;min-width:24px;">🥇</span><div class="feed-info"><div class="feed-name">Arjun Patel</div><div class="feed-sub">CSE · 2,890 pts</div></div></div>
+              <div class="feed-item"><span style="font-size:20px;min-width:24px;">🥈</span><div class="feed-info"><div class="feed-name">Neha Shah</div><div class="feed-sub">ECE · 2,650 pts</div></div></div>
+              <div class="feed-item"><span style="font-size:20px;min-width:24px;">🥉</span><div class="feed-info"><div class="feed-name">Vikram Mehta</div><div class="feed-sub">IT · 2,410 pts</div></div></div>
+              <div class="feed-item"><span style="font-size:18px;min-width:24px;">4️⃣</span><div class="feed-info"><div class="feed-name">Sahil Khanna</div><div class="feed-sub">CSE/DS · 2,200 pts</div></div></div>
+            </div>
+            <div class="card">
+              <div class="card-title">📌 Upcoming Deadlines</div>
+              <div class="feed-item"><div class="feed-av" style="background:#fee2e2;">⏰</div><div class="feed-info"><div class="feed-name">Registration closes</div><div class="feed-sub">Python Battle Royale · Apr 17</div></div></div>
+              <div class="feed-item"><div class="feed-av" style="background:#d1fae5;">📤</div><div class="feed-info"><div class="feed-name">Group submission</div><div class="feed-sub">Smart India Hack · Apr 19</div></div></div>
+              <div class="feed-item"><div class="feed-av" style="background:#fef3c7;">📚</div><div class="feed-info"><div class="feed-name">Workshop: React + AI</div><div class="feed-sub">Apr 21 · 2:00 PM</div></div></div>
+              <div class="feed-item"><div class="feed-av" style="background:#ede9fe;">🎯</div><div class="feed-info"><div class="feed-name">DSA Sprint begins</div><div class="feed-sub">Apr 22 · 10:00 AM</div></div></div>
+            </div>
+          </div>
+          <!-- Branch Analytics -->
+          <div class="card mt-4">
+            <div class="card-title">📊 Branch Performance Analytics</div>
+            <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:14px;margin-top:6px;">
+              <div><div class="progress-bar-label"><span>CSE</span><span>89%</span></div><div class="progress-bar-bg"><div class="progress-bar-fill" style="width:89%;background:linear-gradient(90deg,#002B7F,#0057B8)"></div></div></div>
+              <div><div class="progress-bar-label"><span>CSE/AI</span><span>76%</span></div><div class="progress-bar-bg"><div class="progress-bar-fill" style="width:76%;background:linear-gradient(90deg,#7c3aed,#a78bfa)"></div></div></div>
+              <div><div class="progress-bar-label"><span>ECE</span><span>65%</span></div><div class="progress-bar-bg"><div class="progress-bar-fill" style="width:65%;background:linear-gradient(90deg,#10b981,#34d399)"></div></div></div>
+              <div><div class="progress-bar-label"><span>IT</span><span>72%</span></div><div class="progress-bar-bg"><div class="progress-bar-fill" style="width:72%;background:linear-gradient(90deg,#f59e0b,#fbbf24)"></div></div></div>
+              <div><div class="progress-bar-label"><span>CSE/DS</span><span>58%</span></div><div class="progress-bar-bg"><div class="progress-bar-fill" style="width:58%;background:linear-gradient(90deg,#ef4444,#f87171)"></div></div></div>
+              <div><div class="progress-bar-label"><span>Mechanical</span><span>41%</span></div><div class="progress-bar-bg"><div class="progress-bar-fill" style="width:41%;background:linear-gradient(90deg,#06b6d4,#67e8f9)"></div></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== ACTIVITIES VIEW ===== -->
+      <div class="view" id="v-activities">
+        <div class="view-top">
+          <div><h1>⚡ Activities</h1><p>Join hackathons, coding wars, and competitions</p></div>
+          <button class="btn btn-navy btn-sm" onclick="showToast('Activity suggestions personalized to your languages!')">🎯 Suggested for me</button>
+        </div>
+        <div class="view-body">
+          <div class="filter-bar">
+            <button class="filter-btn active" onclick="dbFilt('All',this)">All</button>
+            <button class="filter-btn" onclick="dbFilt('Hackathon',this)">⚡ Hackathon</button>
+            <button class="filter-btn" onclick="dbFilt('Coding',this)">💻 Coding War</button>
+            <button class="filter-btn" onclick="dbFilt('DSA',this)">🎯 DSA</button>
+            <button class="filter-btn" onclick="dbFilt('AI',this)">🤖 AI/ML</button>
+            <button class="filter-btn" onclick="dbFilt('Workshop',this)">📚 Workshop</button>
+          </div>
+          <div class="acts-grid" style="max-width:none;" id="db-acts-grid"></div>
+        </div>
+      </div>
+
+      <!-- ===== GROUPS VIEW ===== -->
+      <div class="view" id="v-groups">
+        <div class="view-top">
+          <div><h1>👥 Groups</h1><p>Your groups and open groups looking for members</p></div>
+          <button class="btn btn-navy btn-sm" onclick="showToast('Browsing open groups...')">🔍 Find Groups</button>
+        </div>
+        <div class="view-body">
+          <div style="font-size:14px;font-weight:700;color:var(--text);margin-bottom:12px;">📌 My Groups</div>
+          <div class="group-grid" id="my-grp-grid"></div>
+          <div style="font-size:14px;font-weight:700;color:var(--text);margin:22px 0 12px;">🔍 Open Groups (Accepting Members)</div>
+          <div class="group-grid" id="open-grp-grid"></div>
+        </div>
+      </div>
+
+      <!-- ===== CHAT VIEW ===== -->
+      <div class="view" id="v-chat">
+        <div class="view-body" style="padding-top:12px;">
+          <div class="chat-layout">
+            <div class="chat-sidebar">
+              <div class="chat-search"><input type="text" class="chat-search-inp" placeholder="🔍 Search chats..."></div>
+              <div class="cl-item active" onclick="switchChat(this,'Code Ninjas','CN','Python Battle Royale · 4 members',false,'#eef2ff','#002B7F')">
+                <div class="cl-av" style="background:#eef2ff;color:var(--navy);">CN</div>
+                <div class="cl-info"><div class="cl-name">Code Ninjas</div><div class="cl-sub">Let's plan for tomorrow</div></div>
+                <span class="cl-unread">3</span>
+              </div>
+              <div class="cl-item" onclick="switchChat(this,'Smart City Squad','SC','Smart City Hack · 5 members',false,'#d1fae5','#065f46')">
+                <div class="cl-av" style="background:#d1fae5;color:#065f46;">SC</div>
+                <div class="cl-info"><div class="cl-name">Smart City Squad</div><div class="cl-sub">File uploaded 📄</div></div>
+              </div>
+              <div class="cl-item" onclick="switchChat(this,'DSA Sprint','DS','DSA Contest · 3/5 members',false,'#ede9fe','#5b21b6')">
+                <div class="cl-av" style="background:#ede9fe;color:#5b21b6;">DS</div>
+                <div class="cl-info"><div class="cl-name">DSA Sprint</div><div class="cl-sub">Anyone solved Q3?</div></div>
+              </div>
+              <div style="padding:8px 14px;font-size:10px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.7px;">Direct Messages</div>
+              <div class="cl-item" onclick="switchChat(this,'Arjun Patel','AP','Online',true,'#dbeafe','#1d4ed8')">
+                <div class="cl-av" style="background:#dbeafe;color:#1d4ed8;">AP</div>
+                <div class="cl-info"><div class="cl-name">Arjun Patel</div><div class="cl-sub">Hey, pair today?</div></div>
+              </div>
+              <div class="cl-item" onclick="switchChat(this,'Neha Shah','NS','Last seen 1h ago',true,'#fee2e2','#991b1b')">
+                <div class="cl-av" style="background:#fee2e2;color:#991b1b;">NS</div>
+                <div class="cl-info"><div class="cl-name">Neha Shah</div><div class="cl-sub">Check this resource</div></div>
+              </div>
+            </div>
+            <div class="chat-main">
+              <div class="chat-header">
+                <div class="chat-header-av" id="ch-av" style="background:#eef2ff;color:var(--navy);">CN</div>
+                <div>
+                  <div class="chat-header-name" id="ch-name">Code Ninjas</div>
+                  <div class="chat-header-status" id="ch-status">Python Battle Royale · 4 members</div>
+                </div>
+                <div class="chat-header-actions">
+                  <button class="btn btn-outline btn-sm" onclick="openGrpModal('Code Ninjas')">👥 Members</button>
+                </div>
+              </div>
+              <div class="chat-msgs" id="chat-msgs">
+                <div class="msg them"><span class="msg-sender">Arjun Patel</span><div class="msg-bubble">Hey team! Signed us up for Python Battle Royale 🎉</div><span class="msg-time">10:30 AM</span></div>
+                <div class="msg them"><span class="msg-sender">Neha Shah</span><div class="msg-bubble">Amazing! I'll handle the data processing modules 🐍</div><span class="msg-time">10:32 AM</span></div>
+                <div class="msg me"><div class="msg-bubble">I'll take the ML part. Done this before!</div><span class="msg-time">10:35 AM ✓✓</span></div>
+                <div class="msg them"><span class="msg-sender">Vikram</span><div class="msg-bubble">Sharing the problem statement 👇</div><span class="msg-time">10:38 AM</span></div>
+                <div class="msg them">
+                  <span class="msg-sender">Vikram</span>
+                  <div class="msg-file-bubble"><div class="msg-file-icon">📄</div><div><div class="msg-file-name">problem_statement.pdf</div><div class="msg-file-size">245 KB</div></div></div>
+                  <span class="msg-time">10:39 AM</span>
+                </div>
+                <div class="msg me"><div class="msg-bubble">Got it! Meet tomorrow 2pm to plan? 💪</div><span class="msg-time">10:42 AM ✓✓</span></div>
+              </div>
+              <div id="typing-ind" class="hidden" style="padding:0 16px 8px;">
+                <div class="msg them" style="max-width:fit-content;">
+                  <span class="msg-sender">Arjun is typing...</span>
+                  <div class="typing-indicator"><div class="typing-dot"></div><div class="typing-dot"></div><div class="typing-dot"></div></div>
+                </div>
+              </div>
+              <div class="chat-input-area">
+                <div class="attach-preview hidden" id="attach-prev"><span>📎</span><span id="attach-name">file.pdf</span><button class="attach-x" onclick="removeAttach()">✕</button></div>
+                <div class="chat-input-row">
+                  <button class="chat-attach-btn" onclick="document.getElementById('file-inp').click()">📎</button>
+                  <input type="file" id="file-inp" onchange="handleFileAttach(this)" accept=".pdf,.png,.jpg,.jpeg,.zip,.xlsx,.docx,.py,.js,.cpp,.java,.txt">
+                  <textarea class="chat-inp" id="chat-inp" placeholder="Type a message... (Enter to send)" rows="1" onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendMsg()}" oninput="autoResize(this)"></textarea>
+                  <button class="chat-send-btn" onclick="sendMsg()">➤</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== FILES VIEW ===== -->
+      <div class="view" id="v-files">
+        <div class="view-top">
+          <div><h1>📁 Files</h1><p>All shared files from your groups</p></div>
+          <button class="btn btn-navy btn-sm" onclick="document.getElementById('file-inp').click();showToast('Select a file to upload')">+ Upload File</button>
+        </div>
+        <div class="view-body">
+          <div class="filter-bar">
+            <button class="filter-btn active" onclick="filtFiles('All',this)">All</button>
+            <button class="filter-btn" onclick="filtFiles('PDF',this)">📄 PDF</button>
+            <button class="filter-btn" onclick="filtFiles('Image',this)">🖼️ Images</button>
+            <button class="filter-btn" onclick="filtFiles('Code',this)">💻 Code</button>
+            <button class="filter-btn" onclick="filtFiles('Doc',this)">📝 Docs</button>
+          </div>
+          <div class="files-grid" id="files-grid">
+            <div class="file-card" data-type="PDF" onclick="showToast('Downloading...')"><div class="file-card-icon">📄</div><div class="file-card-name">problem_statement.pdf</div><div class="file-card-size">245 KB · Apr 10</div></div>
+            <div class="file-card" data-type="Image" onclick="showToast('Opening image...')"><div class="file-card-icon">🖼️</div><div class="file-card-name">wireframe_v2.png</div><div class="file-card-size">1.2 MB · Apr 9</div></div>
+            <div class="file-card" data-type="Doc" onclick="showToast('Downloading...')"><div class="file-card-icon">📊</div><div class="file-card-name">data_analysis.xlsx</div><div class="file-card-size">380 KB · Apr 8</div></div>
+            <div class="file-card" data-type="Code" onclick="showToast('Opening in editor...')"><div class="file-card-icon">🐍</div><div class="file-card-name">model_train.py</div><div class="file-card-size">18 KB · Apr 8</div></div>
+            <div class="file-card" data-type="Doc" onclick="showToast('Downloading...')"><div class="file-card-icon">📝</div><div class="file-card-name">project_plan.docx</div><div class="file-card-size">95 KB · Apr 7</div></div>
+            <div class="file-card" data-type="Code" onclick="showToast('Downloading...')"><div class="file-card-icon">🗜️</div><div class="file-card-name">src_code_v1.zip</div><div class="file-card-size">4.5 MB · Apr 6</div></div>
+            <div class="file-card" data-type="Code" onclick="showToast('Opening...')"><div class="file-card-icon">🌐</div><div class="file-card-name">app.js</div><div class="file-card-size">12 KB · Apr 5</div></div>
+            <div class="file-card" data-type="Doc" onclick="showToast('Opening presentation...')"><div class="file-card-icon">📋</div><div class="file-card-name">presentation.pptx</div><div class="file-card-size">2.1 MB · Apr 4</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== LEADERBOARD VIEW ===== -->
+      <div class="view" id="v-leaderboard">
+        <div class="view-top"><div><h1>🏆 Leaderboard</h1><p>Top students ranked by competition points</p></div></div>
+        <div class="view-body">
+          <div class="card lb-wrap"><table class="lb-table"><thead><tr><th>Rank</th><th>Student</th><th>Branch</th><th>Activities</th><th>Points</th></tr></thead><tbody id="lb-body"></tbody></table></div>
+        </div>
+      </div>
+
+      <!-- ===== CALENDAR VIEW ===== -->
+      <div class="view" id="v-calendar">
+        <div class="view-top"><div><h1>📅 Calendar</h1><p>Activity schedule and deadlines</p></div></div>
+        <div class="view-body">
+          <div class="cal-wrap">
+            <div class="cal-grid-card">
+              <div class="cal-month-header">
+                <div class="cal-month-title">April 2025</div>
+                <div style="display:flex;gap:6px;"><button class="cal-nav-btn">◀</button><button class="cal-nav-btn">▶</button></div>
+              </div>
+              <div class="cal-day-names"><div class="cal-day-name">Sun</div><div class="cal-day-name">Mon</div><div class="cal-day-name">Tue</div><div class="cal-day-name">Wed</div><div class="cal-day-name">Thu</div><div class="cal-day-name">Fri</div><div class="cal-day-name">Sat</div></div>
+              <div class="cal-days-grid" id="cal-grid"></div>
+            </div>
+            <div class="cal-events-card">
+              <h3>📌 Upcoming Events</h3>
+              <div class="cal-event-item"><div class="cal-ev-name">⚡ Smart India Hackathon</div><div class="cal-ev-date">Apr 15, 2025</div><div class="cal-ev-desc">342 registered · ₹1,00,000 prize</div></div>
+              <div class="cal-event-item"><div class="cal-ev-name">💻 Python Battle Royale</div><div class="cal-ev-date">Apr 20, 2025</div><div class="cal-ev-desc">180 registered · ₹25,000 prize</div></div>
+              <div class="cal-event-item"><div class="cal-ev-name">📚 React+AI Workshop</div><div class="cal-ev-date">Apr 21, 2025</div><div class="cal-ev-desc">Free · Certificate awarded</div></div>
+              <div class="cal-event-item"><div class="cal-ev-name">🎯 DSA Sprint Challenge</div><div class="cal-ev-date">Apr 22, 2025</div><div class="cal-ev-desc">210 registered · ₹15,000 prize</div></div>
+              <div class="cal-event-item"><div class="cal-ev-name">🤖 AI Innovation Expo</div><div class="cal-ev-date">May 1, 2025</div><div class="cal-ev-desc">95 registered · ₹50,000 prize</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== PROFILE VIEW ===== -->
+      <div class="view" id="v-profile">
+        <div class="view-top"><div><h1>👤 My Profile</h1><p>Manage your account and information</p></div></div>
+        <div class="view-body">
+          <div class="profile-wrap">
+            <div class="profile-card-hero">
+              <div style="position:relative;display:inline-block;" onclick="document.getElementById('photo-inp').click()">
+                <div class="profile-av-lg" id="pf-av">P<div class="av-edit">✏️ Edit</div></div>
+                <div class="pf-online-dot"></div>
+              </div>
+              <input type="file" id="photo-inp" accept="image/*" onchange="handlePhotoUpload(this)">
+              <div class="pf-name" id="pf-name">Priya Sharma</div>
+              <div class="pf-role" id="pf-role">CSE/AI · 3rd Year · Adani University</div>
+              <div class="pf-badges">
+                <span class="pf-badge">🏆 Hackathon Winner</span>
+                <span class="pf-badge">⚡ Code Warrior</span>
+                <span class="pf-badge">🎓 AU Scholar</span>
+              </div>
+              <div class="pf-stats">
+                <div class="pf-stat"><div class="pf-stat-num">5</div><div class="pf-stat-lbl">Activities</div></div>
+                <div class="pf-stat"><div class="pf-stat-num">2</div><div class="pf-stat-lbl">Groups</div></div>
+                <div class="pf-stat"><div class="pf-stat-num">1,240</div><div class="pf-stat-lbl">Points</div></div>
+                <div class="pf-stat"><div class="pf-stat-num">#12</div><div class="pf-stat-lbl">Rank</div></div>
+              </div>
+            </div>
+
+            <div class="info-card">
+              <div class="info-card-title">📋 Personal Info <button class="btn btn-outline btn-sm" id="edit-btn" onclick="toggleEdit()">✏️ Edit</button></div>
+              <div class="info-row"><span class="info-label">Full Name</span><span class="info-val" id="pf-fullname">Priya Sharma</span><input class="info-input hidden" id="e-name" type="text"></div>
+              <div class="info-row"><span class="info-label">Email</span><span class="info-val" id="pf-email"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="3d4d4f54445c7d5c595c53544853544b584f4e544944135c5e135453">[email&#160;protected]</a></span><input class="info-input hidden" id="e-email" type="email"></div>
+              <div class="info-row"><span class="info-label">Mobile</span><span class="info-val" id="pf-mob">+91 9876543210</span><input class="info-input hidden" id="e-mob" type="tel"></div>
+              <div class="info-row"><span class="info-label">University</span><span class="info-val" id="pf-uni">Adani University, Ahmedabad</span></div>
+              <div class="info-row"><span class="info-label">Branch</span><span class="info-val" id="pf-branch">CSE/AI</span></div>
+              <div class="info-row"><span class="info-label">Year</span><span class="info-val" id="pf-year">3rd Year</span></div>
+              <div class="info-row"><span class="info-label">University ID</span><span class="info-val" id="pf-uid">AU2024CS001</span></div>
+              <div class="info-row" id="save-row" style="display:none;"><span></span><button class="btn btn-navy btn-sm" onclick="saveProfile()">💾 Save Changes</button></div>
+            </div>
+
+            <div class="info-card">
+              <div class="info-card-title">💻 Coding Languages</div>
+              <div class="lang-display" id="pf-langs"><span class="lang-pill">Python</span><span class="lang-pill">C++</span><span class="lang-pill">SQL</span></div>
+            </div>
+
+            <div class="info-card">
+              <div class="info-card-title">🏆 Competition History</div>
+              <div class="feed-item"><div class="feed-av" style="background:#dbeafe;">⚡</div><div class="feed-info"><div class="feed-name">Smart India Hackathon 2024</div><div class="feed-sub">3rd Place · 400 pts earned</div></div></div>
+              <div class="feed-item"><div class="feed-av" style="background:#d1fae5;">💻</div><div class="feed-info"><div class="feed-name">Python Battle Royale 2024</div><div class="feed-sub">1st Place 🥇 · 600 pts earned</div></div></div>
+              <div class="feed-item"><div class="feed-av" style="background:#ede9fe;">🎯</div><div class="feed-info"><div class="feed-name">DSA Sprint Challenge</div><div class="feed-sub">Participated · 240 pts earned</div></div></div>
+            </div>
+
+            <div class="info-card">
+              <div class="info-card-title">👥 Active Groups</div>
+              <div class="feed-item" style="cursor:pointer;" onclick="openGrpModal('Code Ninjas')"><div class="feed-av" style="background:#eef2ff;font-size:12px;font-weight:700;color:var(--navy);">CN</div><div class="feed-info"><div class="feed-name">Code Ninjas</div><div class="feed-sub">Python Battle Royale · 4/5</div></div><span style="color:var(--sky);font-size:12px;font-weight:700;">View →</span></div>
+              <div class="feed-item" style="cursor:pointer;" onclick="openGrpModal('Smart City Squad')"><div class="feed-av" style="background:#d1fae5;font-size:12px;font-weight:700;color:#065f46;">SC</div><div class="feed-info"><div class="feed-name">Smart City Squad</div><div class="feed-sub">Smart City Hackathon · 5/5</div></div><span style="color:var(--sky);font-size:12px;font-weight:700;">View →</span></div>
+            </div>
+
+            <button class="logout-btn" onclick="doLogout()">🚪 Sign Out from Adani Student Hub</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== ADMIN VIEW ===== -->
+      <div class="view" id="v-admin">
+        <div class="view-top"><div><h1>⚙️ Admin Panel</h1><p>Passkey-protected management interface</p></div></div>
+        <div class="view-body">
+          <div id="admin-locked">
+            <div class="admin-lock-card card">
+              <div class="admin-lock-icon">🔐</div>
+              <div style="text-align:center;margin-bottom:20px;">
+                <h2 style="font-family:'Syne',sans-serif;font-size:20px;font-weight:800;color:var(--text);margin-bottom:6px;">Admin Access Required</h2>
+                <p style="font-size:13px;color:var(--muted);">Enter the admin passkey to manage the platform</p>
+              </div>
+              <div class="field"><label>Admin Passkey</label><div class="pass-wrap"><input class="field-input" type="password" id="admin-key" placeholder="Enter passkey..."><button class="pass-toggle" onclick="togglePass('admin-key',this)">👁</button></div></div>
+              <p style="font-size:11px;color:var(--muted);text-align:center;margin:8px 0 14px;">🔒 Contact the website owner for access</p>
+              <button class="btn btn-navy" style="width:100%;padding:12px;" onclick="checkAdmin()">Unlock Admin Panel 🔓</button>
+            </div>
+          </div>
+          <div id="admin-unlocked" style="display:none;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
+              <span style="font-size:14px;font-weight:700;color:#10b981;">✅ Admin Access Granted</span>
+              <button class="btn btn-outline btn-sm" onclick="lockAdmin()">🔒 Lock</button>
+            </div>
+            <!-- Stats -->
+            <div class="metrics" style="margin-bottom:20px;">
+              <div class="metric"><div class="metric-icon">👤</div><div class="metric-num">6,200</div><div class="metric-lbl">Total Students</div></div>
+              <div class="metric"><div class="metric-icon">👥</div><div class="metric-num">340</div><div class="metric-lbl">Active Groups</div></div>
+              <div class="metric"><div class="metric-icon">⚡</div><div class="metric-num" id="admin-act-cnt">48</div><div class="metric-lbl">Activities</div></div>
+              <div class="metric"><div class="metric-icon">💬</div><div class="metric-num">1.2K</div><div class="metric-lbl">Messages Today</div></div>
+            </div>
+            <!-- Change Passkey -->
+            <div class="admin-section-card">
+              <div class="admin-section-title">🔐 Change Admin Passkey</div>
+              <div class="admin-row"><label>New Passkey</label><input type="password" class="admin-inp" id="new-key" placeholder="Enter new passkey"></div>
+              <div class="admin-row"><label>Confirm</label><input type="password" class="admin-inp" id="conf-key" placeholder="Confirm passkey"></div>
+              <button class="btn btn-navy btn-sm" onclick="changePasskey()">Update Passkey</button>
+            </div>
+            <!-- Add Activity -->
+            <div class="admin-section-card">
+              <div class="admin-section-title">➕ Add New Activity</div>
+              <div class="admin-row"><label>Activity Name</label><input type="text" class="admin-inp" id="a-name" placeholder="e.g. React Championship"></div>
+              <div class="admin-row"><label>Category</label>
+                <select class="admin-inp" id="a-cat"><option>Hackathon</option><option>Coding</option><option>DSA</option><option>AI</option><option>Workshop</option></select>
+              </div>
+              <div class="admin-row"><label>Prize</label><input type="text" class="admin-inp" id="a-prize" placeholder="e.g. ₹20,000"></div>
+              <div class="admin-row"><label>Date</label><input type="date" class="admin-inp" id="a-date"></div>
+              <div class="admin-row"><label>Description</label><input type="text" class="admin-inp" id="a-desc" placeholder="Short description"></div>
+              <button class="btn btn-navy btn-sm" onclick="addActivity()">Add Activity ✅</button>
+            </div>
+            <!-- Manage Users (simulated) -->
+            <div class="admin-section-card">
+              <div class="admin-section-title">👥 Recent Registrations</div>
+              <div class="feed-item"><div class="feed-av" style="background:#dbeafe;font-size:12px;font-weight:700;color:#1d4ed8;">AP</div><div class="feed-info"><div class="feed-name">Arjun Patel</div><div class="feed-sub">CSE · Registered 2h ago</div></div><button class="btn btn-outline btn-sm">View</button></div>
+              <div class="feed-item"><div class="feed-av" style="background:#d1fae5;font-size:12px;font-weight:700;color:#065f46;">NS</div><div class="feed-info"><div class="feed-name">Neha Shah</div><div class="feed-sub">ECE · Registered 3h ago</div></div><button class="btn btn-outline btn-sm">View</button></div>
+              <div class="feed-item"><div class="feed-av" style="background:#fef3c7;font-size:12px;font-weight:700;color:#92400e;">VM</div><div class="feed-info"><div class="feed-name">Vikram Mehta</div><div class="feed-sub">IT · Registered 5h ago</div></div><button class="btn btn-outline btn-sm">View</button></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /dash-main -->
+  </div><!-- /dash-body -->
+</div><!-- /pg-dash -->
+
+<!-- =====================================================
+   GROUP MODAL
+   ===================================================== -->
+<div class="grp-modal" id="grp-modal">
+  <div class="grp-box">
+    <div class="grp-box-header">
+      <div><div class="grp-box-name" id="gm-name">Code Ninjas</div><div class="grp-box-sub" id="gm-sub">Python Battle Royale · 4/5 members</div></div>
+      <button class="grp-close" onclick="closeGrpModal()">✕</button>
+    </div>
+    <div class="grp-box-body" id="gm-body"></div>
+    <div class="interest-list" id="gm-interest-wrap" style="display:none;">
+      <div class="interest-title">🙋 Interested to Join</div>
+      <div id="gm-interest"></div>
+    </div>
+    <div style="padding:0 22px 22px;">
+      <button class="btn btn-navy" style="width:100%;padding:12px;" onclick="showToast('Join request sent! ✅');closeGrpModal()">Request to Join Group</button>
+    </div>
+  </div>
+</div>
+
+<!-- =====================================================
+   NOTIFICATIONS PANEL
+   ===================================================== -->
+<div class="notif-panel" id="notif-panel">
+  <div class="notif-head">
+    <h3>🔔 Notifications</h3>
+    <span class="notif-clear" onclick="clearNotifs()">Clear all</span>
+  </div>
+  <div id="notif-list">
+    <div class="notif-item"><div class="notif-unread-dot"></div><div><div class="notif-text">Code Ninjas: Vikram shared a new file</div><div class="notif-time">5 min ago</div></div></div>
+    <div class="notif-item"><div class="notif-unread-dot"></div><div><div class="notif-text">Python Battle Royale registration closes in 3 days!</div><div class="notif-time">1 hour ago</div></div></div>
+    <div class="notif-item"><div class="notif-unread-dot"></div><div><div class="notif-text">You moved to #12 on the leaderboard 🎉</div><div class="notif-time">2 hours ago</div></div></div>
+    <div class="notif-item"><div class="notif-unread-dot"></div><div><div class="notif-text">New activity: Cyber Security CTF — Apr 28</div><div class="notif-time">Yesterday</div></div></div>
+  </div>
+</div>
+
+<!-- =====================================================
+   SEARCH OVERLAY
+   ===================================================== -->
+<div class="search-overlay" id="search-overlay">
+  <div class="search-box">
+    <div class="search-input-row">
+      <span style="font-size:18px;">🔍</span>
+      <input type="text" class="search-inp-field" id="search-inp" placeholder="Search students, groups, activities..." oninput="doSearch(this.value)">
+      <button onclick="closeSearch()" style="background:none;border:none;font-size:18px;color:var(--muted);cursor:pointer;">✕</button>
+    </div>
+    <div class="search-results" id="search-results">
+      <div style="padding:20px;text-align:center;color:var(--muted);font-size:13px;">Start typing to search...</div>
+    </div>
+  </div>
+</div>
+
+<!-- =====================================================
+   JAVASCRIPT
+   ===================================================== -->
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+/* ============================================
+   STATE
+   ============================================ */
+let U = {
+  name:'Priya Sharma', email:'priya@adaniuniversity.ac.in',
+  mob:'9876543210', uni:'Adani University, Ahmedabad',
+  branch:'CSE/AI', year:'3rd Year', uid:'AU2024CS001',
+  langs:['Python','C++','SQL'], goal:'Win hackathons & earn prizes',
+  pass:'student123'
+};
+let currentStep = 1;
+let adminKey = 'ADANI@2025';
+let isEditing = false;
+let darkMode = false;
+
+const ACTIVITIES = [
+  {n:'Smart India Hackathon 2025',cat:'Hackathon',d:'Build solutions for real government problems. Open to all branches.',date:'Apr 15, 2025',prize:'₹1,00,000',e:'⚡',c:'c-blue',top:''},
+  {n:'Python Battle Royale',cat:'Coding',d:'48-hour Python competition. Beginner to advanced tracks.',date:'Apr 20, 2025',prize:'₹25,000',e:'💻',c:'c-green',top:'green'},
+  {n:'DSA Sprint Challenge',cat:'DSA',d:'Solve complex data structure problems under time pressure.',date:'Apr 22, 2025',prize:'₹15,000',e:'🎯',c:'c-purple',top:'purple'},
+  {n:'AI Innovation Expo',cat:'AI',d:'Present your AI/ML project to industry judges.',date:'May 1, 2025',prize:'₹50,000',e:'🤖',c:'c-gold',top:'gold'},
+  {n:'Frontend Blitz',cat:'Coding',d:'Design and build a complete web app in 24 hours.',date:'May 5, 2025',prize:'₹20,000',e:'🌐',c:'c-sky',top:''},
+  {n:'Cyber Security CTF',cat:'Coding',d:'Capture-the-flag cybersecurity challenge.',date:'May 8, 2025',prize:'₹30,000',e:'🔒',c:'c-red',top:''},
+  {n:'Smart City Hackathon',cat:'Hackathon',d:'Tech solutions for modern urban challenges.',date:'May 12, 2025',prize:'₹75,000',e:'🏙️',c:'c-blue',top:''},
+  {n:'React.js Championship',cat:'Coding',d:'Best React app in 12 hours. Judged by industry experts.',date:'May 15, 2025',prize:'₹10,000',e:'⚛️',c:'c-sky',top:''},
+  {n:'ML Bootcamp Workshop',cat:'Workshop',d:'3-day intensive ML workshop with hands-on projects.',date:'May 20, 2025',prize:'Certificate',e:'🤖',c:'c-gold',top:'gold'},
+  {n:'C++ Competitive Coding',cat:'DSA',d:'Advanced competitive programming in C++.',date:'May 25, 2025',prize:'₹12,000',e:'💡',c:'c-purple',top:'purple'},
+  {n:'UI/UX Design Sprint',cat:'Workshop',d:'Design a complete app UI/UX in 8 hours using Figma.',date:'May 28, 2025',prize:'₹8,000',e:'🎨',c:'c-green',top:'green'},
+  {n:'Cloud Computing Challenge',cat:'Hackathon',d:'Build scalable cloud solutions on AWS/GCP/Azure.',date:'Jun 2, 2025',prize:'₹40,000',e:'☁️',c:'c-blue',top:''},
+];
+
+const GROUPS = {
+  'Code Ninjas':{act:'Python Battle Royale',sz:4,max:5,members:[
+    {n:'Priya Sharma',b:'CSE/AI',y:'3rd Year',u:'Adani University',id:'AU2024CS001',e:'priya@adaniuniversity.ac.in',l:['Python','C++','SQL'],av:'PS',col:'#1e40af'},
+    {n:'Arjun Patel',b:'CSE',y:'2nd Year',u:'Adani University',id:'AU2024CS042',e:'arjun.p@adaniuniversity.ac.in',l:['Python','Java','JS'],av:'AP',col:'#1e40af'},
+    {n:'Neha Shah',b:'ECE',y:'3rd Year',u:'Adani University',id:'AU2024EC015',e:'neha.s@adaniuniversity.ac.in',l:['Python','C'],av:'NS',col:'#991b1b'},
+    {n:'Vikram Mehta',b:'IT',y:'4th Year',u:'Adani University',id:'AU2023IT008',e:'vikram.m@adaniuniversity.ac.in',l:['Java','Go','SQL'],av:'VM',col:'#065f46'},
+  ],interested:[{n:'Rahul Gupta',b:'CSE/DS',av:'RG',col:'#5b21b6'},{n:'Meera Joshi',b:'IT',av:'MJ',col:'#1e40af'},{n:'Dev Shah',b:'CSE',av:'DS',col:'#92400e'}]},
+  'Smart City Squad':{act:'Smart City Hackathon',sz:5,max:5,members:[
+    {n:'Priya Sharma',b:'CSE/AI',y:'3rd Year',u:'Adani University',id:'AU2024CS001',e:'priya@adaniuniversity.ac.in',l:['Python','C++','SQL'],av:'PS',col:'#1e40af'},
+    {n:'Rohit Kumar',b:'CSE',y:'2nd Year',u:'Adani University',id:'AU2024CS088',e:'rohit.k@adaniuniversity.ac.in',l:['JavaScript','React'],av:'RK',col:'#1e40af'},
+    {n:'Sahil Khanna',b:'CSE/DS',y:'3rd Year',u:'Adani University',id:'AU2024DS023',e:'sahil.k@adaniuniversity.ac.in',l:['Python','SQL','R'],av:'SK',col:'#065f46'},
+    {n:'Mihir Mishra',b:'ECE',y:'2nd Year',u:'Adani University',id:'AU2024EC031',e:'mihir.m@adaniuniversity.ac.in',l:['C','C++'],av:'MM',col:'#991b1b'},
+    {n:'Deepa Trivedi',b:'IT',y:'3rd Year',u:'Adani University',id:'AU2024IT047',e:'deepa.t@adaniuniversity.ac.in',l:['Java','Kotlin'],av:'DT',col:'#5b21b6'},
+  ],interested:[]},
+  'DSA Sprint':{act:'DSA Sprint Challenge',sz:3,max:5,members:[
+    {n:'Arjun Tiwari',b:'CSE',y:'2nd Year',u:'Adani University',id:'AU2024CS071',e:'arjun.t@adaniuniversity.ac.in',l:['C++','Java'],av:'AT',col:'#1e40af'},
+    {n:'Kavya Mehta',b:'CSE/AI',y:'1st Year',u:'Adani University',id:'AU2025CS012',e:'kavya.m@adaniuniversity.ac.in',l:['Python','C'],av:'KM',col:'#5b21b6'},
+    {n:'Parth Rana',b:'IT',y:'3rd Year',u:'Adani University',id:'AU2024IT055',e:'parth.r@adaniuniversity.ac.in',l:['C++','Go'],av:'PR',col:'#065f46'},
+  ],interested:[{n:'Priya Sharma',b:'CSE/AI',av:'PS',col:'#1e40af'},{n:'Ankit Verma',b:'CSE',av:'AV',col:'#1e40af'}]},
+};
+
+const LB = [
+  {rank:1,n:'Arjun Patel',b:'CSE',acts:8,pts:2890,av:'AP',col:'#1e40af'},
+  {rank:2,n:'Neha Shah',b:'ECE',acts:7,pts:2650,av:'NS',col:'#991b1b'},
+  {rank:3,n:'Vikram Mehta',b:'IT',acts:6,pts:2410,av:'VM',col:'#065f46'},
+  {rank:4,n:'Sahil Khanna',b:'CSE/DS',acts:5,pts:2200,av:'SK',col:'#1e40af'},
+  {rank:5,n:'Mihir Mishra',b:'ECE',acts:6,pts:2050,av:'MM',col:'#991b1b'},
+  {rank:6,n:'Deepa Trivedi',b:'IT',acts:5,pts:1920,av:'DT',col:'#5b21b6'},
+  {rank:7,n:'Rohit Kumar',b:'CSE',acts:4,pts:1800,av:'RK',col:'#1e40af'},
+  {rank:8,n:'Kavya Mehta',b:'CSE/AI',acts:5,pts:1750,av:'KM',col:'#5b21b6'},
+  {rank:9,n:'Parth Rana',b:'IT',acts:4,pts:1600,av:'PR',col:'#065f46'},
+  {rank:10,n:'Rahul Gupta',b:'CSE/DS',acts:4,pts:1500,av:'RG',col:'#5b21b6'},
+  {rank:11,n:'Meera Joshi',b:'IT',acts:3,pts:1380,av:'MJ',col:'#1e40af'},
+  {rank:12,isMe:true,acts:5,pts:1240},
+  {rank:13,n:'Dev Shah',b:'CSE',acts:3,pts:1100,av:'DS',col:'#92400e'},
+];
+
+const SEARCH_DATA = [
+  ...ACTIVITIES.map(a=>({t:'Activity',i:a.e,n:a.n,s:a.cat+' · '+a.date})),
+  {t:'Group',i:'👥',n:'Code Ninjas',s:'4/5 · Python Battle Royale'},
+  {t:'Group',i:'👥',n:'Smart City Squad',s:'5/5 · Smart City Hackathon'},
+  {t:'Group',i:'👥',n:'DSA Sprint',s:'3/5 · DSA Sprint Challenge'},
+  {t:'Student',i:'👤',n:'Arjun Patel',s:'CSE · 2,890 pts'},
+  {t:'Student',i:'👤',n:'Neha Shah',s:'ECE · 2,650 pts'},
+  {t:'Student',i:'👤',n:'Vikram Mehta',s:'IT · 2,410 pts'},
+];
+
+/* ============================================
+   PAGE SYSTEM
+   ============================================ */
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  if(id==='pg-act') renderActsPage();
+  window.scrollTo(0,0);
+}
+
+/* ============================================
+   MODAL
+   ============================================ */
+function openModal(tab) {
+  // Always reset reg form to step 1 when opening fresh
+  if(tab === 'register') {
+    currentStep = 1;
+    document.querySelectorAll('.reg-step').forEach(s => s.classList.remove('active'));
+    document.getElementById('rs1').classList.add('active');
+    const rf = document.getElementById('reg-footer');
+    if(rf) rf.style.display = '';
+    ['si1','si2','si3'].forEach((id,i) => {
+      const d = document.getElementById(id);
+      if(!d) return;
+      d.classList.toggle('active', i===0);
+      d.style.background = i===0 ? '' : '';
+    });
+    const backBtn = document.getElementById('reg-back');
+    if(backBtn) backBtn.style.visibility = 'hidden';
+    const nextBtn = document.getElementById('reg-next');
+    if(nextBtn) nextBtn.textContent = 'Next →';
+    const stepOf = document.getElementById('step-of');
+    if(stepOf) stepOf.textContent = 'Step 1 of 3';
+    const psw = document.getElementById('pass-strength-wrap');
+    if(psw) psw.style.display = 'none';
+  }
+  document.getElementById('auth-overlay').classList.add('open');
+  switchTab(tab);
+}
+function closeModal() { document.getElementById('auth-overlay').classList.remove('open'); }
+document.getElementById('auth-overlay').addEventListener('click', e => { if(e.target.id==='auth-overlay') closeModal(); });
+
+function switchTab(tab) {
+  document.getElementById('reg-form').style.display = tab==='register' ? '' : 'none';
+  document.getElementById('login-form').style.display = tab==='login' ? '' : 'none';
+  document.getElementById('reg-footer').style.display = tab==='register' ? '' : 'none';
+  document.getElementById('tab-reg').classList.toggle('active', tab==='register');
+  document.getElementById('tab-login').classList.toggle('active', tab==='login');
+  document.getElementById('modal-title').textContent = tab==='register' ? 'Create Your Account' : 'Welcome Back';
+  document.getElementById('modal-sub').textContent = tab==='register' ? 'Join 6,200+ Adani University students' : 'Sign in to your account';
+}
+
+/* ============================================
+   REGISTRATION STEPS
+   ============================================ */
+function regStep(dir) {
+  if(dir===1 && !validateRegStep()) return;
+  if(dir===1 && currentStep===3) { submitReg(); return; }
+  currentStep = Math.max(1, Math.min(3, currentStep + dir));
+  renderRegStep();
+}
+function renderRegStep() {
+  for(let i=1;i<=3;i++) {
+    document.getElementById('rs'+i).classList.toggle('active', i===currentStep);
+    const dot = document.getElementById('si'+i);
+    if(i < currentStep) { dot.classList.remove('active'); dot.style.background='#10b981'; }
+    else if(i===currentStep) { dot.classList.add('active'); dot.style.background=''; }
+    else { dot.classList.remove('active'); dot.style.background=''; }
+  }
+  document.getElementById('step-of').textContent = 'Step ' + currentStep + ' of 3';
+  document.getElementById('reg-back').style.visibility = currentStep>1 ? 'visible' : 'hidden';
+  document.getElementById('reg-next').textContent = currentStep===3 ? '🚀 Create Account' : 'Next →';
+}
+function validateRegStep() {
+  let ok = true;
+  const show = (id, cond) => { const el=document.getElementById(id); if(el) el.classList.toggle('show', !cond); return cond; };
+  if(currentStep===1) {
+    ok = show('err-name', document.getElementById('r-name').value.trim().length>1) & ok;
+    ok = show('err-mob', /^\d{10}$/.test(document.getElementById('r-mob').value.trim())) & ok;
+    ok = show('err-email', /\S+@\S+\.\S+/.test(document.getElementById('r-email').value.trim())) & ok;
+  }
+  if(currentStep===2) {
+    ok = show('err-uni', !!document.getElementById('r-uni').value) & ok;
+    ok = show('err-branch', !!document.getElementById('r-branch').value) & ok;
+    ok = show('err-year', !!document.getElementById('r-year').value) & ok;
+    ok = show('err-uid', document.getElementById('r-uid').value.trim().length>3) & ok;
+  }
+  if(currentStep===3) {
+    ok = show('err-pass', document.getElementById('r-pass').value.length>=6) & ok;
+    // collect
+    if(ok) {
+      U.name = document.getElementById('r-name').value;
+      U.mob = document.getElementById('r-mob').value;
+      U.email = document.getElementById('r-email').value;
+      U.uni = document.getElementById('r-uni').value;
+      U.branch = document.getElementById('r-branch').value;
+      U.year = document.getElementById('r-year').value;
+      U.uid = document.getElementById('r-uid').value;
+      U.langs = [...document.querySelectorAll('.lang-chip.selected')].map(c=>c.textContent);
+      if(!U.langs.length) U.langs = ['Python'];
+      U.goal = document.getElementById('r-goal').value || 'Win hackathons';
+      U.pass = document.getElementById('r-pass').value;
+    }
+  }
+  return ok;
+}
+function submitReg() {
+  document.querySelectorAll('.reg-step').forEach(s => s.classList.remove('active'));
+  document.getElementById('rs-success').classList.add('active');
+  document.getElementById('reg-footer').style.display = 'none';
+}
+function toggleLang(el) { el.classList.toggle('selected'); }
+
+/* ============================================
+   LOGIN
+   ============================================ */
+function doLogin() {
+  const email = document.getElementById('l-email').value.trim();
+  const pass = document.getElementById('l-pass').value;
+  if(!email || !pass) { showToast('Please enter email and password'); return; }
+  // Accept any credentials for demo (or match stored)
+  if(email===U.uid || email===U.email) {
+    if(pass===U.pass || pass==='demo') { goDash(); return; }
+  }
+  // Demo: any login works
+  goDash();
+}
+
+function goDash() {
+  closeModal();
+  syncProfile();
+  showPage('pg-dash');
+  switchView('home', null);
+  renderGroups();
+  renderDbActs();
+  buildLB();
+  buildCalendar();
+  // greet
+  const h = new Date().getHours();
+  const g = h<12?'Good morning':h<17?'Good afternoon':'Good evening';
+  document.getElementById('v-greeting').textContent = `👋 ${g}, ${U.name.split(' ')[0]}!`;
+}
+
+/* ============================================
+   PROFILE SYNC
+   ============================================ */
+function syncProfile() {
+  const init = U.name.split(' ').map(w=>w[0]).join('').slice(0,2).toUpperCase();
+  document.getElementById('tb-av').textContent = init;
+  document.getElementById('sb-av').textContent = init;
+  document.getElementById('pf-av').innerHTML = init + '<div class="av-edit">✏️ Edit</div>';
+  document.getElementById('sb-name').textContent = U.name;
+  document.getElementById('sb-role').textContent = `${U.branch} · ${U.year}`;
+  document.getElementById('pf-name').textContent = U.name;
+  document.getElementById('pf-role').textContent = `${U.branch} · ${U.year} · ${U.uni}`;
+  document.getElementById('pf-fullname').textContent = U.name;
+  document.getElementById('pf-email').textContent = U.email;
+  document.getElementById('pf-mob').textContent = '+91 ' + U.mob;
+  document.getElementById('pf-uni').textContent = U.uni;
+  document.getElementById('pf-branch').textContent = U.branch;
+  document.getElementById('pf-year').textContent = U.year;
+  document.getElementById('pf-uid').textContent = U.uid;
+  document.getElementById('pf-langs').innerHTML = U.langs.map(l=>`<span class="lang-pill">${l}</span>`).join('');
+  // update LB me row
+  const me = LB.find(r=>r.isMe);
+  if(me) { me.n=U.name; me.b=U.branch; me.av=document.getElementById('tb-av').textContent; }
+}
+
+/* ============================================
+   PROFILE EDIT
+   ============================================ */
+function toggleEdit() {
+  isEditing = !isEditing;
+  const vals = ['fullname','email','mob'];
+  const ids = ['e-name','e-email','e-mob'];
+  const srcVals = [U.name, U.email, '+91 '+U.mob];
+  vals.forEach((v,i) => {
+    document.getElementById('pf-'+v).classList.toggle('hidden', isEditing);
+    const inp = document.getElementById(ids[i]);
+    inp.classList.toggle('hidden', !isEditing);
+    if(isEditing) inp.value = v==='mob'?U.mob:U[v==='fullname'?'name':v==='email'?'email':v];
+  });
+  document.getElementById('save-row').style.display = isEditing ? 'flex' : 'none';
+  document.getElementById('edit-btn').textContent = isEditing ? '✕ Cancel' : '✏️ Edit';
+}
+function saveProfile() {
+  U.name = document.getElementById('e-name').value || U.name;
+  U.email = document.getElementById('e-email').value || U.email;
+  U.mob = document.getElementById('e-mob').value.replace('+91','').trim() || U.mob;
+  isEditing = false;
+  syncProfile();
+  toggleEdit();
+  showToast('Profile updated successfully! ✅');
+}
+function handlePhotoUpload(inp) {
+  if(!inp.files[0]) return;
+  const r = new FileReader();
+  r.onload = e => {
+    const av = document.getElementById('pf-av');
+    av.innerHTML = `<img src="${e.target.result}" style="width:100%;height:100%;object-fit:cover;border-radius:50%;"><div class="av-edit">✏️ Edit</div>`;
+    showToast('Profile photo updated! ✅');
+  };
+  r.readAsDataURL(inp.files[0]);
+}
+
+/* ============================================
+   DASHBOARD
+   ============================================ */
+function switchView(name, el) {
+  document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
+  document.getElementById('v-'+name).classList.add('active');
+  document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
+  if(el) el.classList.add('active');
+  else document.querySelectorAll('.nav-item').forEach(n=>{ if(n.textContent.toLowerCase().includes(name)) n.classList.add('active'); });
+  if(window.innerWidth<=768) document.getElementById('dash-sidebar').classList.add('collapsed');
+}
+function toggleSidebar() { document.getElementById('dash-sidebar').classList.toggle('collapsed'); }
+
+/* ============================================
+   DARK MODE
+   ============================================ */
+function toggleDark() {
+  darkMode = !darkMode;
+  document.documentElement.setAttribute('data-theme', darkMode?'dark':'light');
+  document.getElementById('dark-toggle').classList.toggle('on', darkMode);
+}
+
+/* ============================================
+   ACTIVITIES
+   ============================================ */
+function actCard(a, showJoin=false) {
+  return `<div class="act-card" data-cat="${a.cat}">
+    <div class="act-card-top ${a.top}"></div>
+    <div class="act-card-body">
+      <div class="act-badge ${a.c}">${a.e} ${a.cat}</div>
+      <h3>${a.n}</h3><p>${a.d}</p>
+      <div class="act-meta"><span class="act-date">📅 ${a.date}</span><span class="act-prize">${a.prize}</span></div>
+    </div>
+    ${showJoin ? `<button class="act-see-more" onclick="showToast('Joined ${a.n}! ✅')">Join Group →</button>` : `<button class="act-see-more" onclick="openModal('register')">See More & Join →</button>`}
+  </div>`;
+}
+function renderActsPage() {
+  const g = document.getElementById('acts-page-grid');
+  if(g) g.innerHTML = ACTIVITIES.map(a=>actCard(a,false)).join('');
+}
+function renderDbActs() {
+  const g = document.getElementById('db-acts-grid');
+  if(g) g.innerHTML = ACTIVITIES.map(a=>actCard(a,true)).join('');
+}
+function dbFilt(cat,btn) {
+  document.querySelectorAll('#v-activities .filter-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('#db-acts-grid .act-card').forEach(c=>{
+    c.style.display=(cat==='All'||c.dataset.cat===cat)?'':'none';
+  });
+}
+function xFilt(cat,btn) {
+  document.querySelectorAll('#pg-act .filter-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('#acts-page-grid .act-card').forEach(c=>{
+    c.style.display=(cat==='All'||c.dataset.cat===cat)?'':'none';
+  });
+}
+
+/* ============================================
+   GROUPS
+   ============================================ */
+function renderGroups() {
+  renderGroupGrid('my-grp-grid',['Code Ninjas','Smart City Squad']);
+  renderGroupGrid('open-grp-grid',['DSA Sprint']);
+}
+function renderGroupGrid(id, keys) {
+  const g = document.getElementById(id);
+  if(!g) return;
+  g.innerHTML = keys.map(k=>{
+    const gr = GROUPS[k]; const empty = gr.max - gr.sz;
+    let seats = gr.members.map(m=>`<div class="seat filled" onclick="openGrpModal('${k}')" title="${m.n}">${m.av}</div>`).join('');
+    for(let i=0;i<empty;i++) seats += `<div class="seat empty" title="Empty seat">+</div>`;
+    const intr = gr.interested.length ? `<div class="interest-row"><div class="interest-label">🙋 ${gr.interested.length} interested to join</div><div class="interest-avs">${gr.interested.map(p=>`<div class="int-av" style="background:${p.col}20;color:${p.col}" title="${p.n}">${p.av}</div>`).join('')}</div></div>` : '';
+    return `<div class="group-card">
+      <div class="gc-top"><div><div class="gc-name">${k}</div><div class="gc-act">${gr.act}</div></div><span class="gc-badge ${empty>0?'c-green':'c-blue'}">${gr.sz}/${gr.max}</span></div>
+      <div class="seats-row">${seats}</div>
+      <div class="gc-footer">
+        <button class="btn btn-sky btn-sm" onclick="switchView('chat',null)">💬 Chat</button>
+        <button class="btn btn-outline btn-sm" onclick="openGrpModal('${k}')">👁 View Details</button>
+      </div>
+      ${intr}
+    </div>`;
+  }).join('');
+}
+
+/* ============================================
+   GROUP MODAL
+   ============================================ */
+function openGrpModal(name) {
+  const g = GROUPS[name]; if(!g) return;
+  document.getElementById('gm-name').textContent = name;
+  document.getElementById('gm-sub').textContent = `${g.act} · ${g.sz}/${g.max} members`;
+  const empty = g.max - g.sz;
+  let html = g.members.map(m=>`
+    <div class="member-card">
+      <div class="mc-top"><div class="mc-av" style="background:${m.col}20;color:${m.col}">${m.av}</div><div><div class="mc-name">${m.n}</div><div class="mc-role">${m.b} · ${m.y}</div></div></div>
+      <div class="mc-details">
+        <div class="mc-detail"><span>University: </span>${m.u}</div>
+        <div class="mc-detail"><span>UID: </span>${m.id}</div>
+        <div class="mc-detail" style="grid-column:1/-1"><span>Email: </span>${m.e}</div>
+      </div>
+      <div class="mc-langs">${m.l.map(l=>`<span class="mc-lang">${l}</span>`).join('')}</div>
+    </div>`).join('');
+  for(let i=0;i<empty;i++) html += `<div class="member-card empty-seat">🪑 Empty Seat<br><small style="font-size:11px;">Available to join</small></div>`;
+  document.getElementById('gm-body').innerHTML = html;
+  const iw = document.getElementById('gm-interest-wrap');
+  if(g.interested.length) {
+    iw.style.display='block';
+    document.getElementById('gm-interest').innerHTML = g.interested.map(p=>`
+      <div class="ip-item"><div class="ip-av" style="background:${p.col}20;color:${p.col}">${p.av}</div><div><div class="ip-name">${p.n}</div><div class="ip-branch">${p.b}</div></div><button class="btn btn-sky btn-sm" onclick="showToast('Added ${p.n}! ✅')">Add</button></div>`).join('');
+  } else iw.style.display='none';
+  document.getElementById('grp-modal').classList.add('open');
+}
+function closeGrpModal() { document.getElementById('grp-modal').classList.remove('open'); }
+document.getElementById('grp-modal').addEventListener('click', e=>{ if(e.target.id==='grp-modal') closeGrpModal(); });
+
+/* ============================================
+   CHAT
+   ============================================ */
+function switchChat(el, name, av, sub, isDM, bg, color) {
+  document.querySelectorAll('.cl-item').forEach(i=>i.classList.remove('active'));
+  el.classList.add('active');
+  document.getElementById('ch-name').textContent = name;
+  document.getElementById('ch-status').textContent = isDM ? (sub.includes('Online')?sub:'Last seen: '+sub) : sub;
+  const chAv = document.getElementById('ch-av');
+  chAv.textContent = av; chAv.style.background = bg||'#eef2ff'; chAv.style.color = color||'var(--navy)';
+  const badge = el.querySelector('.cl-unread'); if(badge) badge.remove();
+  if(!isDM) document.querySelector('.chat-header .btn-outline').onclick = ()=>openGrpModal(name);
+  // show typing briefly
+  if(!isDM) { setTimeout(()=>{ document.getElementById('typing-ind').classList.remove('hidden'); setTimeout(()=>document.getElementById('typing-ind').classList.add('hidden'),2500); },1500); }
+}
+function sendMsg() {
+  const inp = document.getElementById('chat-inp');
+  const txt = inp.value.trim();
+  const hasPrev = !document.getElementById('attach-prev').classList.contains('hidden');
+  const attName = document.getElementById('attach-name').textContent;
+  if(!txt && !hasPrev) return;
+  const msgs = document.getElementById('chat-msgs');
+  const t = new Date(); const ts = t.getHours().toString().padStart(2,'0')+':'+t.getMinutes().toString().padStart(2,'0');
+  let html = '';
+  if(hasPrev) {
+    const ext = attName.split('.').pop().toLowerCase();
+    const icons = {pdf:'📄',png:'🖼️',jpg:'🖼️',jpeg:'🖼️',zip:'🗜️',xlsx:'📊',docx:'📝',py:'🐍',js:'🌐',cpp:'💻',java:'☕',txt:'📋'};
+    html += `<div class="msg me"><div class="msg-file-bubble"><div class="msg-file-icon">${icons[ext]||'📎'}</div><div><div class="msg-file-name">${attName}</div><div class="msg-file-size">Shared</div></div></div><span class="msg-time">${ts} ✓✓</span></div>`;
+  }
+  if(txt) html += `<div class="msg me"><div class="msg-bubble">${txt}</div><span class="msg-time">${ts} ✓✓</span></div>`;
+  msgs.insertAdjacentHTML('beforeend', html);
+  msgs.scrollTop = msgs.scrollHeight;
+  inp.value = ''; inp.style.height = 'auto'; removeAttach();
+}
+function handleFileAttach(inp) {
+  if(!inp.files[0]) return;
+  document.getElementById('attach-name').textContent = inp.files[0].name;
+  document.getElementById('attach-prev').classList.remove('hidden');
+  inp.value='';
+}
+function removeAttach() {
+  document.getElementById('attach-prev').classList.add('hidden');
+  document.getElementById('attach-name').textContent='';
+}
+function autoResize(el) { el.style.height='auto'; el.style.height=Math.min(el.scrollHeight,100)+'px'; }
+
+/* ============================================
+   FILES
+   ============================================ */
+function filtFiles(type, btn) {
+  document.querySelectorAll('#v-files .filter-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('#files-grid .file-card').forEach(c=>{
+    c.style.display=(type==='All'||c.dataset.type===type)?'':'none';
+  });
+}
+
+/* ============================================
+   LEADERBOARD
+   ============================================ */
+function buildLB() {
+  const medals = {1:'🥇',2:'🥈',3:'🥉'};
+  document.getElementById('lb-body').innerHTML = LB.map(r=>{
+    const n = r.isMe ? U.name : r.n;
+    const b = r.isMe ? U.branch : r.b;
+    const av = r.isMe ? document.getElementById('tb-av').textContent : r.av;
+    const col = r.isMe ? '#1e40af' : r.col;
+    return `<tr class="${r.isMe?'is-me':''}">
+      <td>${medals[r.rank]||'<span style="font-size:13px;font-weight:700;color:var(--muted);">#'+r.rank+'</span>'}</td>
+      <td><div style="display:flex;align-items:center;gap:8px;"><div class="lb-av" style="background:${col}20;color:${col}">${av}</div><span style="font-weight:${r.isMe?700:600}">${n}${r.isMe?' <span style="font-size:10px;color:var(--sky);">(You)</span>':''}</span></div></td>
+      <td>${b}</td><td>${r.acts}</td>
+      <td><span class="pts-badge">${r.pts.toLocaleString()}</span></td>
+    </tr>`;
+  }).join('');
+}
+
+/* ============================================
+   CALENDAR
+   ============================================ */
+function buildCalendar() {
+  const g = document.getElementById('cal-grid');
+  if(!g) return;
+  const events=[15,20,21,22,28]; let html='';
+  // April 2025 starts on Tuesday
+  for(let i=0;i<2;i++) html += `<div class="cal-day other">${30-1+i}</div>`;
+  for(let d=1;d<=30;d++) {
+    const cls = d===10?'today':events.includes(d)?'has-event':'';
+    html += `<div class="cal-day ${cls}" onclick="showToast('${cls==='has-event'?'Event on Apr '+d:d===10?'Today':''}')">${d}</div>`;
+  }
+  g.innerHTML = html;
+}
+
+/* ============================================
+   NOTIFICATIONS
+   ============================================ */
+function toggleNotif() { document.getElementById('notif-panel').classList.toggle('open'); }
+function clearNotifs() {
+  document.getElementById('notif-list').innerHTML = '<div style="padding:20px;text-align:center;color:var(--muted);font-size:13px;">No new notifications</div>';
+  document.getElementById('notif-badge').style.display='none';
+}
+document.addEventListener('click', e=>{
+  if(!e.target.closest('#notif-panel') && !e.target.closest('[onclick="toggleNotif()"]')) document.getElementById('notif-panel').classList.remove('open');
+  if(!e.target.closest('#search-overlay') && !e.target.closest('[onclick="openSearch()"]')) document.getElementById('search-overlay').classList.remove('open');
+});
+
+/* ============================================
+   SEARCH
+   ============================================ */
+function openSearch() { document.getElementById('search-overlay').classList.add('open'); setTimeout(()=>document.getElementById('search-inp').focus(),100); }
+function closeSearch() { document.getElementById('search-overlay').classList.remove('open'); document.getElementById('search-inp').value=''; }
+function doSearch(q) {
+  const r = document.getElementById('search-results');
+  if(!q) { r.innerHTML='<div style="padding:20px;text-align:center;color:var(--muted);font-size:13px;">Start typing to search...</div>'; return; }
+  const res = SEARCH_DATA.filter(d=>d.n.toLowerCase().includes(q.toLowerCase()));
+  r.innerHTML = res.length ? res.slice(0,8).map(d=>`<div class="sr-item" onclick="closeSearch();showToast('Opening ${d.n}...')"><span class="sr-icon">${d.i}</span><div><div class="sr-name">${d.n}</div><div class="sr-sub">${d.s}</div></div><span class="sr-type">${d.t}</span></div>`).join('') : '<div style="padding:20px;text-align:center;color:var(--muted);font-size:13px;">No results found</div>';
+}
+document.addEventListener('keydown', e=>{ if((e.ctrlKey||e.metaKey)&&e.key==='k'){e.preventDefault();if(document.getElementById('pg-dash').classList.contains('active'))openSearch();} });
+
+/* ============================================
+   ADMIN
+   ============================================ */
+function checkAdmin() {
+  const v = document.getElementById('admin-key').value;
+  if(v===adminKey) { document.getElementById('admin-locked').style.display='none'; document.getElementById('admin-unlocked').style.display='block'; showToast('Admin access granted ✅'); }
+  else showToast('❌ Incorrect passkey');
+}
+function lockAdmin() { document.getElementById('admin-locked').style.display=''; document.getElementById('admin-unlocked').style.display='none'; document.getElementById('admin-key').value=''; }
+function changePasskey() {
+  const n=document.getElementById('new-key').value, c=document.getElementById('conf-key').value;
+  if(!n){showToast('Enter new passkey');return;}
+  if(n!==c){showToast('Passkeys do not match');return;}
+  adminKey=n; document.getElementById('new-key').value=''; document.getElementById('conf-key').value='';
+  showToast('Passkey updated ✅');
+}
+function addActivity() {
+  const n=document.getElementById('a-name').value.trim(), cat=document.getElementById('a-cat').value;
+  const prize=document.getElementById('a-prize').value||'TBD', date=document.getElementById('a-date').value, desc=document.getElementById('a-desc').value||`A new ${cat} activity.`;
+  if(!n){showToast('Enter activity name');return;}
+  const catEmojis={Hackathon:'⚡',Coding:'💻',DSA:'🎯',AI:'🤖',Workshop:'📚'};
+  const catColors={Hackathon:'c-blue',Coding:'c-green',DSA:'c-purple',AI:'c-gold',Workshop:'c-sky'};
+  ACTIVITIES.push({n,cat,d:desc,date:date||'TBD',prize,e:catEmojis[cat]||'⚡',c:catColors[cat]||'c-blue',top:''});
+  document.getElementById('a-name').value=''; document.getElementById('a-prize').value=''; document.getElementById('a-date').value=''; document.getElementById('a-desc').value='';
+  const cnt=document.getElementById('admin-act-cnt'); if(cnt) cnt.textContent=ACTIVITIES.length;
+  renderDbActs(); showToast(`"${n}" added! ✅`);
+}
+
+/* ============================================
+   LOGOUT
+   ============================================ */
+function doLogout() {
+  if(!confirm('Sign out of Adani Student Hub?')) return;
+
+  // Reset registration modal fully so Get Started works again
+  currentStep = 1;
+
+  // Hide success screen, show step 1
+  document.querySelectorAll('.reg-step').forEach(s => s.classList.remove('active'));
+  document.getElementById('rs1').classList.add('active');
+
+  // Show reg-footer again (was hidden by submitReg)
+  const rf = document.getElementById('reg-footer');
+  if(rf) rf.style.display = '';
+
+  // Reset step dots
+  ['si1','si2','si3'].forEach((id,i) => {
+    const d = document.getElementById(id);
+    if(!d) return;
+    d.style.background = i===0 ? '' : '';
+    d.classList.toggle('active', i===0);
+  });
+
+  // Reset step counter text + buttons
+  const stepOf = document.getElementById('step-of');
+  if(stepOf) stepOf.textContent = 'Step 1 of 3';
+  const backBtn = document.getElementById('reg-back');
+  if(backBtn) backBtn.style.visibility = 'hidden';
+  const nextBtn = document.getElementById('reg-next');
+  if(nextBtn) nextBtn.textContent = 'Next →';
+
+  // Switch modal tab back to register
+  document.getElementById('reg-form').style.display  = '';
+  document.getElementById('login-form').style.display = 'none';
+  const tabReg = document.getElementById('tab-reg');
+  const tabLog = document.getElementById('tab-login');
+  if(tabReg) { tabReg.classList.add('active'); }
+  if(tabLog) { tabLog.classList.remove('active'); }
+
+  // Reset password strength
+  const psw = document.getElementById('pass-strength-wrap');
+  if(psw) psw.style.display = 'none';
+
+  // Lock admin panel again on logout
+  lockAdmin();
+
+  // Go to landing
+  showPage('pg-land');
+  showToast('Signed out. See you soon! 👋');
+}
+
+/* ============================================
+   UTILS
+   ============================================ */
+function togglePass(id, btn) {
+  const inp=document.getElementById(id);
+  if(inp.type==='password'){inp.type='text';btn.textContent='🙈';}else{inp.type='password';btn.textContent='👁';}
+}
+function showToast(msg) {
+  const t=document.getElementById('toast'); t.textContent=msg;
+  t.classList.add('show'); clearTimeout(t._t);
+  t._t=setTimeout(()=>t.classList.remove('show'),3000);
+}
+
+
+/* ============================================
+   INIT
+   ============================================ */
+window.addEventListener('DOMContentLoaded', () => {
+  renderActsPage();
+  renderDbActs();
+  // duplicate marquee for smooth infinite scroll
+  const m = document.getElementById('marquee');
+  if(m) { m.innerHTML += m.innerHTML; }
+});
+
+/* ============================================
+   CUSTOM CURSOR
+   ============================================ */
+(function() {
+  const dot  = document.getElementById('cursor-dot');
+  const ring = document.getElementById('cursor-ring');
+  if (!dot || !ring) return;
+  let mx = -100, my = -100;
+  let rx = -100, ry = -100;
+
+  document.addEventListener('mousemove', e => {
+    mx = e.clientX; my = e.clientY;
+    dot.style.left = mx + 'px';
+    dot.style.top  = my + 'px';
+  });
+
+  // Ring follows with lerp (smooth lag)
+  function lerp(a, b, t) { return a + (b - a) * t; }
+  function animateRing() {
+    rx = lerp(rx, mx, 0.13);
+    ry = lerp(ry, my, 0.13);
+    ring.style.left = rx + 'px';
+    ring.style.top  = ry + 'px';
+    requestAnimationFrame(animateRing);
+  }
+  animateRing();
+
+  // Click burst effect
+  document.addEventListener('mousedown', () => {
+    dot.style.transform = 'translate(-50%,-50%) scale(0.6)';
+    ring.style.transform = 'translate(-50%,-50%) scale(1.4)';
+  });
+  document.addEventListener('mouseup', () => {
+    dot.style.transform = 'translate(-50%,-50%) scale(1)';
+    ring.style.transform = 'translate(-50%,-50%) scale(1)';
+  });
+
+  // Hide when cursor leaves window
+  document.addEventListener('mouseleave', () => { dot.style.opacity='0'; ring.style.opacity='0'; });
+  document.addEventListener('mouseenter', () => { dot.style.opacity='1'; ring.style.opacity='1'; });
+})();
+
+/* ============================================
+   PASSWORD STRENGTH CHECKER
+   ============================================ */
+function checkPassStrength(val) {
+  const wrap = document.getElementById('pass-strength-wrap');
+  const bar  = document.getElementById('pass-bar');
+  const lbl  = document.getElementById('pass-label');
+  if (!wrap) return;
+  wrap.style.display = val.length > 0 ? '' : 'none';
+  if (!val) return;
+
+  const name = (document.getElementById('r-name')?.value || '').toLowerCase();
+
+  const rules = {
+    len:     val.length >= 8,
+    upper:   /[A-Z]/.test(val),
+    lower:   /[a-z]/.test(val),
+    num:     /[0-9]/.test(val),
+    special: /[!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?`~]/.test(val),
+    noname:  name.length < 2 || !val.toLowerCase().includes(name.slice(0,4))
+  };
+
+  // Update rule icons
+  const ruleMap = { len:'rule-len', upper:'rule-upper', lower:'rule-lower',
+                    num:'rule-num', special:'rule-special', noname:'rule-noname' };
+  Object.entries(rules).forEach(([k, ok]) => {
+    const el = document.getElementById(ruleMap[k]);
+    if (!el) return;
+    el.classList.toggle('ok', ok);
+    el.querySelector('.pass-rule-icon').textContent = ok ? '✅' : '○';
+  });
+
+  const score = Object.values(rules).filter(Boolean).length;
+
+  const levels = [
+    { max:1, label:'Too Short',  color:'#ef4444', w:'10%'  },
+    { max:2, label:'Very Weak',  color:'#f87171', w:'22%'  },
+    { max:3, label:'Weak',       color:'#fb923c', w:'38%'  },
+    { max:4, label:'Fair',       color:'#f59e0b', w:'55%'  },
+    { max:5, label:'Strong',     color:'#84cc16', w:'75%'  },
+    { max:6, label:'Very Strong',color:'#10b981', w:'100%' },
+  ];
+  const lvl = levels.find(l => score <= l.max) || levels[5];
+
+  bar.style.width      = lvl.w;
+  bar.style.background = lvl.color;
+  lbl.textContent      = '🔐 Strength: ' + lvl.label;
+  lbl.style.color      = lvl.color;
+}
+
+</script>
+</body>
+</html>
